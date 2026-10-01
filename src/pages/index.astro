@@ -1,54 +1,19 @@
 ---
 // ============================================================================
-// Página inicial — orquestrador limpo do portal "Assaltar as Nuvens".
+// Página inicial (Início) — hero + manifesto + "Quem Somos" + CTAs.
 // ----------------------------------------------------------------------------
-// Aqui ficam SOMENTE o conteúdo e a composição das seções. Toda a estrutura
-// (chassi, navegação, tema, rodapé) vive em Layout.astro e nos componentes.
-//
-// CONTEÚDO:
-//   00 · Quem Somos (hero)      03 · Dados do Território (Campo Belo)
-//   01 · Nosso Fundador         04 · Eixos de Atuação
-//   02 · Projeto em Destaque    05 · Chamada para Ação
+// Multipáginas: o conteúdo detalhado vive em /equipe, /projetos e /apoio.
+// Aqui ficam apenas o manifesto, o resumo institucional e os atalhos.
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
-import TituloSecao from '../components/TituloSecao.astro';
 
 const email = 'contato@asnuvens.net.br';
-const repositorio = 'https://github.com/assaltar-as-nuvens/portal';
 
-// ---------------------------------------------------------------------------
-// Classes utilitárias reutilizadas (sempre com tokens SEMÂNTICOS de cor)
-// ---------------------------------------------------------------------------
+// Classes de botão reutilizadas (tokens SEMÂNTICOS de cor)
 const btnPrimario =
 	'inline-flex items-center justify-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-paper transition-colors hover:border-primary hover:bg-primary hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 const btnContorno =
 	'inline-flex items-center justify-center gap-2 border border-line bg-transparent px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
-
-// Métricas do Campo Belo (edite os valores/acentos aqui)
-const metricas = [
-	{ id: '01', valor: '40', unidade: 'anos', texto: 'Déficit crônico em saneamento e infraestrutura básica.', acento: 'text-primary' },
-	{ id: '02', valor: '+31', unidade: '%', texto: 'Aumento da vulnerabilidade social registrada no território.', acento: 'text-secondary' },
-	{ id: '03', valor: '4', unidade: 'Casos', texto: 'De violência contra a mulher por semana registrados na região.', acento: 'text-primary' },
-];
-
-// Eixos de atuação (seção "Qual a Nossa Importância?")
-const eixos = [
-	{
-		numero: '01',
-		titulo: 'Combate ao Racismo Ambiental',
-		texto: 'As periferias enfrentam sistematicamente ilhas de calor e riscos de alagamento. Nosso projeto gera evidências sobre esses problemas climáticos reais, combatendo ativamente o apagamento de dados do território.',
-	},
-	{
-		numero: '02',
-		titulo: 'Autonomia e Protagonismo',
-		texto: 'Os jovens deixam de ser meros consumidores para se tornarem desenvolvedores. Ao aprenderem sobre infraestrutura de redes, rompem a dependência corporativa e usam tecnologia para transformar o bairro.',
-	},
-	{
-		numero: '03',
-		titulo: 'Geração de Oportunidades',
-		texto: 'A vivência prática com software livre e hardware abre os horizontes da juventude periférica. Essas novas habilidades abrem portas concretas para o mercado de trabalho e novas fontes de renda.',
-	},
-];
 ---
 
 <Layout
@@ -56,7 +21,7 @@ const eixos = [
 	description="Laboratório independente de comunicação e experimentação tecnopolítica. Tecnologia, território, educação popular e justiça ambiental contra o apagamento de dados das periferias."
 >
 	<!-- ============================================================ HERO / QUEM SOMOS -->
-	<section id="quem-somos" class="relative overflow-hidden border-b border-line" aria-labelledby="hero-titulo">
+	<section id="inicio" class="relative overflow-hidden border-b border-line" aria-labelledby="hero-titulo">
 		<!-- Arcos concêntricos decorativos (afrofuturista) — ocultos de leitores de tela -->
 		<svg
 			class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 text-primary/40"
@@ -130,196 +95,26 @@ const eixos = [
 					</dl>
 				</aside>
 			</div>
-		</div>
-	</section>
 
-	<!-- ============================================================ 01 // NOSSO FUNDADOR -->
-	<section id="fundador" class="border-b border-line" aria-labelledby="fundador-titulo">
-		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<TituloSecao numero="01" titulo="Nosso Fundador" id="fundador-titulo" />
-
-			<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-				<div>
-					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
-						João Augusto
-						<span class="block text-primary">de Souza Paranhos</span>
-					</h3>
-					<ul class="mt-6 flex flex-wrap gap-2 font-mono text-[0.68rem] uppercase tracking-wider">
-						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Computação — Unicamp</li>
-						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Educador popular</li>
-						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Periferia de Campinas</li>
-					</ul>
-				</div>
-
-				<p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-					O laboratório Assaltar as Nuvens foi idealizado por João Augusto, estudante de Computação na Unicamp e
-					jovem da periferia de Campinas. Vivenciando na prática como a desigualdade estrutural afasta suas
-					comunidades da inovação, ele uniu sua experiência técnica de mercado à sua atuação como educador popular.
-					Compreendendo que a simples distribuição de equipamentos não basta, o projeto aposta em uma educação
-					tecnológica emancipatória. O laboratório nasceu com uma missão clara: capacitar as juventudes a dominarem
-					a infraestrutura digital, transformando a tecnologia em uma ferramenta real de sustentabilidade, autonomia
-					e transformação social no território.
-				</p>
-			</div>
-		</div>
-	</section>
-
-	<!-- ============================================================ 02 // PROJETO EM DESTAQUE -->
-	<section id="cartografia" class="border-b border-line" aria-labelledby="cartografia-titulo">
-		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<TituloSecao numero="02" titulo="Projeto em Destaque" id="cartografia-titulo" />
-
-			<div class="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-				<article>
-					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
-						Cartografia
-						<span class="block text-secondary">Climática Periférica</span>
-					</h3>
-					<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-						Estamos capacitando a juventude do Campo Belo (jovens de 15 a 29 anos) para construir suas próprias
-						infraestruturas tecnológicas. Através da metodologia de Geração Cidadã de Dados (GCD), unimos educação
-						popular e software livre. Os jovens vão a campo mapear a realidade do bairro usando o “Kit-Soberania”,
-						composto por equipamentos como Raspberry Pi, modems e servidores locais. Além disso, vamos criar e
-						lançar um painel de dados (dashboard) público e autônomo, totalmente construído e gerenciado pela
-						comunidade.
-					</p>
-				</article>
-
-				<aside class="self-start border border-line bg-panel" aria-label="Ficha do projeto">
-					<p class="border-b border-line px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink">
-						Kit // Soberania · JUCAMP
-					</p>
-					<table class="w-full border-collapse font-mono text-[0.78rem]">
-						<tbody>
-							<tr class="border-b border-line-soft">
-								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">público</th>
-								<td class="px-4 py-2.5 text-right text-ink">jovens 15–29 anos</td>
-							</tr>
-							<tr class="border-b border-line-soft">
-								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">método</th>
-								<td class="px-4 py-2.5 text-right text-ink">Geração Cidadã de Dados</td>
-							</tr>
-							<tr class="border-b border-line-soft">
-								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">hardware</th>
-								<td class="px-4 py-2.5 text-right text-ink">Raspberry Pi · modems · servidores</td>
-							</tr>
-							<tr>
-								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">entrega</th>
-								<td class="px-4 py-2.5 text-right text-ink">dashboard público e autônomo</td>
-							</tr>
-						</tbody>
-					</table>
-				</aside>
-			</div>
-		</div>
-	</section>
-
-	<!-- ============================================================ 03 // DADOS DO TERRITÓRIO -->
-	<section id="campo-belo" class="border-b border-line" aria-labelledby="campo-belo-titulo">
-		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<TituloSecao numero="03" titulo="Dados do Território" id="campo-belo-titulo" />
-
-			<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-				<article>
-					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
-						O Bairro
-						<span class="block text-secondary">Campo Belo</span>
-					</h3>
-					<p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
-						A macrorregião do Campo Belo abriga cerca de 50 mil habitantes e concentra graves vulnerabilidades
-						sociais e altos índices de violência contra a mulher. Enfrentando mais de 40 anos de déficit em
-						infraestrutura e saneamento, o território apoia-se na resistência de mães solo e lideranças femininas
-						na luta pela garantia de direitos, segurança e alimentação.
-					</p>
-				</article>
-
-				<ul class="grid border border-line sm:grid-cols-3" aria-label="Indicadores do Campo Belo">
-					{
-						metricas.map((metrica) => (
-							<li class="border-b border-line bg-panel p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-								<p class={`font-mono text-[0.65rem] uppercase tracking-[0.22em] ${metrica.acento}`}>indicador {metrica.id}</p>
-								<p class="mt-6 text-6xl font-thin leading-none tracking-tight text-ink sm:text-7xl lg:text-8xl">
-									{metrica.valor}
-									<span class={`ml-1 align-baseline text-[0.45em] font-normal ${metrica.acento}`}>{metrica.unidade}</span>
-								</p>
-								<p class="mt-4 border-t border-line-soft pt-4 text-sm leading-relaxed text-muted">{metrica.texto}</p>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-
-			<p class="mt-8 border-l-4 border-primary bg-panel px-4 py-3 font-mono text-[0.78rem] uppercase tracking-wider text-ink">
-				resistência no território — mães solo e lideranças femininas na luta por direitos
-			</p>
-		</div>
-	</section>
-
-	<!-- ============================================================ 04 // EIXOS DE ATUAÇÃO -->
-	<section id="importancia" class="border-b border-line" aria-labelledby="importancia-titulo">
-		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<TituloSecao numero="04" titulo="Eixos de Atuação" id="importancia-titulo" />
-
-			<h3 class="mt-10 max-w-3xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
-				Qual a Nossa Importância?
-			</h3>
-
-			<ol class="mt-12">
-				{
-					eixos.map((eixo) => (
-						<li class="grid gap-4 border-t border-line py-8 sm:grid-cols-[6rem_3rem_1fr] sm:gap-8">
-							<!-- Número e seta são visuais; a ordem já é anunciada pela <ol> -->
-							<span class="font-mono text-4xl font-thin leading-none text-primary sm:text-6xl" aria-hidden="true">{eixo.numero}</span>
-							<span class="hidden font-mono text-4xl leading-none text-secondary sm:block sm:text-6xl" aria-hidden="true">→</span>
-							<div>
-								<h3 class="text-xl font-medium uppercase tracking-wide text-ink sm:text-2xl">{eixo.titulo}</h3>
-								<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted">{eixo.texto}</p>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-		</div>
-	</section>
-
-	<!-- ============================================================ 05 // CHAMADA PARA AÇÃO -->
-	<section id="contato" class="relative overflow-hidden" aria-labelledby="cta-titulo">
-		<svg
-			class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 text-secondary/50"
-			viewBox="0 0 200 200"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1"
-			aria-hidden="true"
-		>
-			<circle cx="0" cy="200" r="40"></circle>
-			<circle cx="0" cy="200" r="80"></circle>
-			<circle cx="0" cy="200" r="120"></circle>
-			<circle cx="0" cy="200" r="160"></circle>
-			<circle cx="0" cy="200" r="200"></circle>
-		</svg>
-
-		<div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<TituloSecao numero="05" titulo="Chamada para Ação" id="cta-titulo" />
-
-			<h3 class="mt-4 max-w-3xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
-				Saiba Mais Sobre
-				<span class="block text-primary">Nosso Projeto</span>
-			</h3>
-
-			<div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-				<a class={btnPrimario} href="#cartografia">
+			<!-- CTAs para as demais páginas -->
+			<div class="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+				<a class={btnPrimario} href="/projetos">
 					Conhecer a Cartografia
 					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
 						<path d="M5 12h14M13 6l6 6-6 6"></path>
 					</svg>
 				</a>
-				<a class={btnContorno} href={repositorio} target="_blank" rel="noopener noreferrer">
-					Acessar Repositórios / Roça Digital
+				<a class={btnContorno} href="/equipe">
+					Conhecer a Equipe
 					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-						<path d="M7 17 17 7M9 7h8v8"></path>
+						<path d="M5 12h14M13 6l6 6-6 6"></path>
 					</svg>
-					<span class="sr-only">(abre em nova aba)</span>
+				</a>
+				<a class={btnContorno} href="/apoio">
+					Como Apoiar
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+						<path d="M5 12h14M13 6l6 6-6 6"></path>
+					</svg>
 				</a>
 				<a
 					class="inline-flex items-center gap-2 px-2 py-3 font-mono text-xs uppercase tracking-widest text-ink underline decoration-secondary decoration-2 underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"

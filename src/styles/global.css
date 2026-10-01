@@ -16,7 +16,7 @@
    1. Variáveis semânticas por tema
    ------------------------------------------------------------------------- */
 
-/* Tema claro (padrão) — off-white + texto escuro + roxo/azul claros */
+/* Tema claro (padrão e oficial) — off-white + texto escuro + lilás/ciano */
 :root {
 	--paper: #f8fafc; /* fundo (slate-50) */
 	--panel: #ffffff; /* superfície elevada (cartões/tabelas) */
@@ -25,13 +25,13 @@
 	--faint: #64748b; /* rótulos discretos (slate-500) */
 	--line: #0f172a; /* borda forte (1px preto) */
 	--line-soft: #e2e8f0; /* divisória fina (slate-200) */
-	--primary: #c59dff; /* destaque 1 — roxo claro */
-	--secondary: #a2d4e2; /* destaque 2 — azul claro */
+	--primary: #bda5e8; /* destaque 1 — lilás/roxo claro */
+	--secondary: #90c6ce; /* destaque 2 — azul claro/ciano */
 	--on-accent: #0f172a; /* texto sobre fundo de destaque */
-	--focus: #c59dff; /* anel de foco */
+	--focus: #bda5e8; /* anel de foco */
 }
 
-/* Tema escuro — zinc profundo + texto claro, mantém roxo/azul claros */
+/* Tema escuro — zinc profundo + texto claro, mantém lilás/ciano */
 [data-theme='dark'] {
 	--paper: #09090b; /* zinc-950 */
 	--panel: #18181b; /* zinc-900 */
@@ -40,10 +40,10 @@
 	--faint: #a1a1aa; /* zinc-400 */
 	--line: #f4f4f5;
 	--line-soft: #27272a; /* zinc-800 */
-	--primary: #c59dff;
-	--secondary: #a2d4e2;
+	--primary: #bda5e8;
+	--secondary: #90c6ce;
 	--on-accent: #0f172a;
-	--focus: #c59dff;
+	--focus: #bda5e8;
 }
 
 /* Tema de alto contraste — preto/branco + amarelo/verde (WCAG AAA, daltônico-safe) */

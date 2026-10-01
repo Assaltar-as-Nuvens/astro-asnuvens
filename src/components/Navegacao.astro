@@ -1,100 +1,46 @@
 ---
 // ============================================================================
-// Navegacao — cabeçalho fixo + menu `[ QUEM SOMOS ]` + seletor de tema.
+// Navegacao — menu superior (multipáginas) no estilo `[ INÍCIO ]`.
 // ----------------------------------------------------------------------------
-// • O menu itera sobre o array `links` (adicione/remova seções aqui).
-// • Um IntersectionObserver marca o link da seção visível com
-//   `aria-current="location"` (scroll-spy acessível).
+// • Itera sobre o array `links` (adicione/remova rotas aqui).
+// • `aria-current="page"` é aplicado automaticamente à rota ativa (comparando
+//   com Astro.url.pathname), o que anuncia a página atual a leitores de tela.
 // • Os colchetes `[ ]` são decorativos e ficam com aria-hidden, para que o
-//   leitor de tela anuncie apenas o rótulo (ex.: "Quem Somos").
+//   leitor de tela anuncie apenas o rótulo (ex.: "Início").
 // ============================================================================
-import ThemeToggle from './ThemeToggle.astro';
 
 // Edite aqui para adicionar/remover itens do menu.
 const links = [
-	{ href: '#quem-somos', label: 'Quem Somos' },
-	{ href: '#fundador', label: 'Fundador' },
-	{ href: '#cartografia', label: 'Cartografia' },
-	{ href: '#campo-belo', label: 'Campo Belo' },
-	{ href: '#importancia', label: 'Importância' },
-	{ href: '#contato', label: 'Contato' },
+	{ href: '/', label: 'Início' },
+	{ href: '/equipe', label: 'Equipe' },
+	{ href: '/projetos', label: 'Projetos' },
+	{ href: '/apoio', label: 'Apoio' },
 ];
+
+// Normaliza o pathname (ex.: '/equipe/' -> '/equipe') para comparar com os hrefs.
+const pathname = Astro.url.pathname;
+const estaAtiva = (href: string) => {
+	const atual = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
+	return atual === href;
+};
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
-	<!-- Faixa superior informativa -->
-	<div class="border-b border-line-soft">
-		<div
-			class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-faint sm:px-8"
-		>
-			<span>Laboratório Hacker Independente</span>
-			<span class="hidden sm:inline">Campinas-SP · Brasil</span>
-		</div>
-	</div>
-
-	<!-- Linha principal: logo + menu + seletor de tema -->
-	<div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-		<a
-			href="#topo"
-			aria-label="Assaltar as Nuvens — voltar ao topo"
-			class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-		>
-			<!-- O texto acessível do logotipo vem do aria-label do link acima -->
-			<img src="/logo_cabecalho.png" alt="" class="h-8 w-auto sm:h-10" width="1081" height="287" />
-		</a>
-
-		<div class="flex items-center justify-between gap-4">
-			<nav aria-label="Navegação principal">
-				<ul
-					class="flex items-center gap-4 overflow-x-auto whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted sm:gap-6"
-				>
-					{
-						links.map((link) => (
-							<li>
-								<a
-									href={link.href}
-									data-nav-link
-									class="inline-block py-1 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper aria-[current=location]:text-primary"
-								>
-									<span aria-hidden="true">[ </span>{link.label}<span aria-hidden="true"> ]</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</nav>
-
-			<ThemeToggle />
-		</div>
-	</div>
-</header>
-
-<script>
-	// Scroll-spy: marca o link da seção atualmente visível com aria-current.
-	const elLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
-	const secoes = elLinks
-		.map((link) => document.querySelector(link.getAttribute('href')))
-		.filter(Boolean);
-
-	const marcarAtual = (id) => {
-		elLinks.forEach((link) => {
-			if (link.getAttribute('href') === `#${id}`) {
-				link.setAttribute('aria-current', 'location');
-			} else {
-				link.removeAttribute('aria-current');
-			}
-		});
-	};
-
-	const observer = new IntersectionObserver(
-		(entries) => {
-			entries.forEach((entry) => {
-				if (entry.isIntersecting) marcarAtual(entry.target.id);
-			});
-		},
-		// Faixa central da viewport para decidir a "seção atual".
-		{ rootMargin: '-40% 0px -55% 0px' },
-	);
-
-	secoes.forEach((secao) => observer.observe(secao));
-</script>
+<nav aria-label="Navegação principal" class="border-t border-line-soft">
+	<ul
+		class="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto whitespace-nowrap px-5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted sm:gap-7 sm:px-8"
+	>
+		{
+			links.map((link) => (
+				<li>
+					<a
+						href={link.href}
+						aria-current={estaAtiva(link.href) ? 'page' : undefined}
+						class="inline-block py-1 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper aria-[current=page]:text-primary"
+					>
+						<span aria-hidden="true">[ </span>{link.label}<span aria-hidden="true"> ]</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>

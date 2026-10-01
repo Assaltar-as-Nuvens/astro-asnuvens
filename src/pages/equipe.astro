@@ -1,0 +1,78 @@
+---
+// ============================================================================
+// Página Equipe — quem constrói o laboratório.
+// ----------------------------------------------------------------------------
+// Seções:
+//   01 · Nosso Fundador (João Augusto de Souza Paranhos)
+//   02 · Co-gestão (espaço preparado para Lauanda)
+// ============================================================================
+import Layout from '../layouts/Layout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+---
+
+<Layout
+	title="Equipe | Assaltar as Nuvens"
+	description="Quem constrói o laboratório Assaltar as Nuvens: João Augusto de Souza Paranhos, fundador, e a co-gestão do projeto."
+>
+	<!-- ============================================================ CABEÇALHO DA PÁGINA -->
+	<div class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">Assaltar as Nuvens // Equipe</p>
+			<h1 class="mt-4 text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-6xl">
+				Quem constrói
+				<span class="block text-primary">o laboratório</span>
+			</h1>
+		</div>
+	</div>
+
+	<!-- ============================================================ 01 // NOSSO FUNDADOR -->
+	<section aria-labelledby="fundador-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="01" titulo="Nosso Fundador" id="fundador-titulo" />
+
+			<article class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+				<div>
+					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
+						João Augusto
+						<span class="block text-primary">de Souza Paranhos</span>
+					</h3>
+					<ul class="mt-6 flex flex-wrap gap-2 font-mono text-[0.68rem] uppercase tracking-wider">
+						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Computação — Unicamp</li>
+						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Educador popular</li>
+						<li class="border border-line-soft bg-panel px-3 py-1.5 text-muted">Periferia de Campinas</li>
+					</ul>
+				</div>
+
+				<p class="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+					O laboratório Assaltar as Nuvens foi idealizado por João Augusto, estudante de Computação na Unicamp e
+					jovem da periferia de Campinas. Vivenciando na prática como a desigualdade estrutural afasta suas
+					comunidades da inovação, ele uniu sua experiência técnica de mercado à sua atuação como educador popular.
+					Compreendendo que a simples distribuição de equipamentos não basta, o projeto aposta em uma educação
+					tecnológica emancipatória. O laboratório nasceu com uma missão clara: capacitar as juventudes a dominarem
+					a infraestrutura digital, transformando a tecnologia em uma ferramenta real de sustentabilidade, autonomia
+					e transformação social no território.
+				</p>
+			</article>
+		</div>
+	</section>
+
+	<!-- ============================================================ 02 // CO-GESTÃO -->
+	<section aria-labelledby="cogestora-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="02" titulo="Co-gestão" id="cogestora-titulo" />
+
+			<!--
+				Espaço preparado para a co-gestora Lauanda.
+				Substitua o texto abaixo pela biografia oficial quando disponível.
+			-->
+			<article class="mt-10 max-w-2xl border border-dashed border-line bg-panel p-6">
+				<p class="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-faint">em breve</p>
+				<h3 class="mt-3 text-2xl font-light uppercase tracking-wide text-ink">Lauanda</h3>
+				<p class="font-mono text-xs uppercase tracking-widest text-primary">Co-gestora</p>
+				<p class="mt-4 text-base leading-relaxed text-muted">
+					Espaço reservado para a biografia da co-gestora Lauanda e sua atuação no laboratório.
+				</p>
+			</article>
+		</div>
+	</section>
+</Layout>

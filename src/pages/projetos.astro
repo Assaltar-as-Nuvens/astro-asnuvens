@@ -1,0 +1,125 @@
+---
+// ============================================================================
+// Página Projetos — edital JUCAMP: "Cartografia Climática Periférica".
+// ----------------------------------------------------------------------------
+// Seções:
+//   01 · Projeto em Destaque (Cartografia + painel Kit // Soberania)
+//   02 · Dados do Território (Campo Belo + métricas)
+// ============================================================================
+import Layout from '../layouts/Layout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+
+// Métricas do Campo Belo (edite valores/acentos aqui)
+const metricas = [
+	{ id: '01', valor: '40', unidade: 'anos', texto: 'Déficit crônico em saneamento e infraestrutura básica.', acento: 'text-primary' },
+	{ id: '02', valor: '+31', unidade: '%', texto: 'Aumento da vulnerabilidade social registrada no território.', acento: 'text-secondary' },
+	{ id: '03', valor: '4', unidade: 'Casos', texto: 'De violência contra a mulher por semana registrados na região.', acento: 'text-primary' },
+];
+---
+
+<Layout
+	title="Projetos — Cartografia Climática Periférica | Assaltar as Nuvens"
+	description="Edital JUCAMP: capacitando a juventude do Campo Belo para construir suas próprias infraestruturas tecnológicas com Geração Cidadã de Dados."
+>
+	<!-- ============================================================ CABEÇALHO DA PÁGINA -->
+	<div class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">Assaltar as Nuvens // Projetos</p>
+			<h1 class="mt-4 max-w-4xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-6xl">
+				Edital JUCAMP —
+				<span class="block text-secondary">Cartografia Climática Periférica</span>
+			</h1>
+		</div>
+	</div>
+
+	<!-- ============================================================ 01 // PROJETO EM DESTAQUE -->
+	<section aria-labelledby="cartografia-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="01" titulo="Projeto em Destaque" id="cartografia-titulo" />
+
+			<div class="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+				<article>
+					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
+						Cartografia
+						<span class="block text-secondary">Climática Periférica</span>
+					</h3>
+					<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+						Estamos capacitando a juventude do Campo Belo (jovens de 15 a 29 anos) para construir suas próprias
+						infraestruturas tecnológicas. Através da metodologia de Geração Cidadã de Dados (GCD), unimos educação
+						popular e software livre. Os jovens vão a campo mapear a realidade do bairro usando o “Kit-Soberania”,
+						composto por equipamentos como Raspberry Pi, modems e servidores locais. Além disso, vamos criar e
+						lançar um painel de dados (dashboard) público e autônomo, totalmente construído e gerenciado pela
+						comunidade.
+					</p>
+				</article>
+
+				<aside class="self-start border border-line bg-panel" aria-label="Ficha do projeto">
+					<p class="border-b border-line px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink">
+						Kit // Soberania
+					</p>
+					<table class="w-full border-collapse font-mono text-[0.78rem]">
+						<tbody>
+							<tr class="border-b border-line-soft">
+								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">público</th>
+								<td class="px-4 py-2.5 text-right text-ink">jovens 15–29 anos</td>
+							</tr>
+							<tr class="border-b border-line-soft">
+								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">método</th>
+								<td class="px-4 py-2.5 text-right text-ink">Geração Cidadã de Dados</td>
+							</tr>
+							<tr class="border-b border-line-soft">
+								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">hardware</th>
+								<td class="px-4 py-2.5 text-right text-ink">Raspberry Pi · modems · servidores</td>
+							</tr>
+							<tr>
+								<th scope="row" class="px-4 py-2.5 text-left align-top font-normal uppercase tracking-wider text-faint">entrega</th>
+								<td class="px-4 py-2.5 text-right text-ink">dashboard público e autônomo</td>
+							</tr>
+						</tbody>
+					</table>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================================ 02 // DADOS DO TERRITÓRIO -->
+	<section aria-labelledby="campo-belo-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="02" titulo="Dados do Território" id="campo-belo-titulo" />
+
+			<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+				<article>
+					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
+						O Bairro
+						<span class="block text-secondary">Campo Belo</span>
+					</h3>
+					<p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+						A macrorregião do Campo Belo abriga cerca de 50 mil habitantes e concentra graves vulnerabilidades
+						sociais e altos índices de violência contra a mulher. Enfrentando mais de 40 anos de déficit em
+						infraestrutura e saneamento, o território apoia-se na resistência de mães solo e lideranças femininas
+						na luta pela garantia de direitos, segurança e alimentação.
+					</p>
+				</article>
+
+				<ul class="grid border border-line sm:grid-cols-3" aria-label="Indicadores do Campo Belo">
+					{
+						metricas.map((metrica) => (
+							<li class="border-b border-line bg-panel p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+								<p class={`font-mono text-[0.65rem] uppercase tracking-[0.22em] ${metrica.acento}`}>indicador {metrica.id}</p>
+								<p class="mt-6 text-6xl font-thin leading-none tracking-tight text-ink sm:text-7xl lg:text-8xl">
+									{metrica.valor}
+									<span class={`ml-1 align-baseline text-[0.45em] font-normal ${metrica.acento}`}>{metrica.unidade}</span>
+								</p>
+								<p class="mt-4 border-t border-line-soft pt-4 text-sm leading-relaxed text-muted">{metrica.texto}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<p class="mt-8 border-l-4 border-primary bg-panel px-4 py-3 font-mono text-[0.78rem] uppercase tracking-wider text-ink">
+				resistência no território — mães solo e lideranças femininas na luta por direitos
+			</p>
+		</div>
+	</section>
+</Layout>

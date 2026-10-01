@@ -1,13 +1,14 @@
 ---
 // ============================================================================
-// Layout — chassi de todas as páginas do portal.
+// Layout — chassi de todas as páginas do portal (multipáginas).
 // ----------------------------------------------------------------------------
 // Responsabilidades:
 //   • <html> dinâmico (lang + data-theme inicial)
 //   • <head> com metadados + script inline que aplica o tema salvo ANTES do
 //     primeiro paint (evita "flash" de tema errado)
-//   • Link "Pular para o conteúdo principal" (acessível, visível no foco)
-//   • Navegação, conteúdo (slot) e rodapé
+//   • Link "Pular para o conteúdo principal" (sr-only, visível no foco)
+//   • <header> com marca + ThemeToggle (topo) e Navegacao (menu)
+//   • Conteúdo da página (slot) e rodapé global
 //
 // COMO USAR em uma página:
 //   ---
@@ -16,6 +17,7 @@
 //   <Layout title="..." description="..."> ...conteúdo... </Layout>
 // ============================================================================
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import Navegacao from '../components/Navegacao.astro';
 
 interface Props {
@@ -68,7 +70,28 @@ const email = 'contato@asnuvens.net.br';
 			Pular para o conteúdo principal
 		</a>
 
-		<Navegacao />
+		<header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
+			<!-- Barra superior: marca + seletor de tema -->
+			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+				<a
+					href="/"
+					aria-label="Assaltar as Nuvens — página inicial"
+					class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+				>
+					<!-- O texto acessível do logotipo vem do aria-label do link acima -->
+					<img src="/logo_cabecalho.png" alt="" class="h-8 w-auto sm:h-10" width="1081" height="287" />
+				</a>
+
+				<div class="flex items-center gap-3">
+					<span class="hidden font-mono text-[0.62rem] uppercase tracking-[0.22em] text-faint md:inline">
+						Laboratório Hacker Independente
+					</span>
+					<ThemeToggle />
+				</div>
+			</div>
+
+			<Navegacao />
+		</header>
 
 		<main id="conteudo">
 			<slot />
