@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="JUCAMP | Assaltar as Nuvens" description="Ficha técnica do Kit de Soberania JUCAMP: Raspberry Pi, redes locais e autonomia territorial.">
+	<main class="page-shell"><header class="page-header"><p class="eyebrow">JUCAMP // ficha técnica</p><h1>Um servidor cabe no território.</h1><p class="lede">O Kit de Soberania é uma infraestrutura pedagógica para hospedar, compartilhar e decidir sem depender da nuvem corporativa.</p></header><div class="project-grid"><section><p class="eyebrow">01 // O kit</p><h2>Raspberry Pi + rede local</h2><p>Montamos servidores de baixo consumo com Raspberry Pi e software livre. A rede local permite que arquivos, mapas e ferramentas circulem mesmo quando a internet falha ou não é desejada.</p><p>O desenho é legível: cada peça pode ser inspecionada, substituída e ensinada. O objetivo é formar autonomia técnica, não criar uma nova dependência.</p></section><aside><p class="eyebrow">02 // Especificações</p><dl><div><dt>computador</dt><dd>Raspberry Pi 4 / 5</dd></div><div><dt>conexão</dt><dd>Wi-Fi local + Ethernet</dd></div><div><dt>camada</dt><dd>software livre</dd></div><div><dt>prática</dt><dd>oficinas comunitárias</dd></div></dl></aside></div></main>
+</BaseLayout>
+
+<style>
+	.page-shell { padding: 7rem 0; }
+	.page-header { max-width: 900px; padding-bottom: 5rem; border-bottom: 1px solid var(--border); }
+	.page-header h1 { margin: 1rem 0 2rem; text-transform: uppercase; }
+	.lede { color: var(--text-heading); font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.25; }
+	.project-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 6rem; padding-top: 5rem; }
+	.project-grid h2 { margin: 1rem 0 2rem; }
+	dl { margin: 2rem 0 0; }
+	dl div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding: 1rem 0; }
+	dt { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; text-transform: uppercase; }
+	dd { margin: 0; color: var(--text-heading); text-align: right; }
+	@media (max-width: 700px) { .page-shell { padding: 5rem 0; } .project-grid { grid-template-columns: 1fr; gap: 3rem; padding-top: 3rem; } }
+</style>

@@ -17,4 +17,17 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const dossies = defineCollection({
+	loader: glob({ base: './src/content/dossies', pattern: '**/*.md' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		author: z.string().default('João Augusto de Souza Paranhos'),
+		tags: z.array(z.string()).optional(),
+		category: z.string().default('Dossiê'),
+		status: z.enum(['publicado', 'em-campo', 'arquivo']).default('publicado'),
+	}),
+});
+
+export const collections = { blog, dossies };

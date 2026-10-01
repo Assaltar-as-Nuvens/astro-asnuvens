@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import CardDossie from '../../components/CardDossie.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const dossies = (await getCollection('dossies')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Dossiês | Assaltar as Nuvens" description="Ensaios, cadernos de campo e protocolos do laboratório Assaltar as Nuvens.">
+	<main class="page-shell">
+		<header class="page-header"><p class="eyebrow">Dossiês // arquivo vivo</p><h1>Pesquisa em circulação.</h1><p class="lede">Ensaios, cadernos de campo e protocolos produzidos entre a universidade e os territórios.</p></header>
+		<section class="dossier-grid" aria-label="Dossiês publicados">{dossies.map((dossie) => <CardDossie title={dossie.data.title} description={dossie.data.description} pubDate={dossie.data.pubDate} slug={dossie.id} />)}</section>
+	</main>
+</BaseLayout>
+
+<style>
+	.page-shell { padding: 7rem 0; }
+	.page-header { max-width: 900px; padding-bottom: 5rem; border-bottom: 1px solid var(--border); }
+	.page-header h1 { margin: 1rem 0 2rem; text-transform: uppercase; }
+	.lede { color: var(--text-heading); font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.25; }
+	.dossier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-top: 4rem; }
+	@media (max-width: 700px) { .page-shell { padding: 5rem 0; } .dossier-grid { grid-template-columns: 1fr; } }
+</style>

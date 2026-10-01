@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+type Props = {
+	dossie: CollectionEntry<'dossies'>;
+};
+
+export async function getStaticPaths() {
+	const dossies = await getCollection('dossies');
+	return dossies.map((dossie) => ({ params: { slug: dossie.id }, props: { dossie } }));
+}
+
+const { dossie } = Astro.props as Props;
+const { Content } = await render(dossie);
+---
+
+<BaseLayout title={`${dossie.data.title} | Assaltar as Nuvens`} description={dossie.data.description}>
+	<main class="article-shell">
+		<article>
+			<header class="article-header"><p class="eyebrow">{dossie.data.category} // {dossie.data.status}</p><h1>{dossie.data.title}</h1><p class="lede">{dossie.data.description}</p><div class="meta">Por {dossie.data.author} / {dossie.data.pubDate.toLocaleDateString('pt-BR')}</div></header>
+			<div class="prose"><Content /></div>
+		</article>
+	</main>
+</BaseLayout>
+
+<style>
+	.article-shell { padding: 7rem 0; }
+	article { max-width: 820px; margin: 0 auto; }
+	.article-header { border-bottom: 1px solid var(--border); padding-bottom: 3rem; }
+	.article-header h1 { margin: 1rem 0 1.5rem; font-size: clamp(2.5rem, 7vw, 5.5rem); }
+	.lede { color: var(--text-heading); font-size: 1.35rem; line-height: 1.35; }
+	.meta { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; text-transform: uppercase; }
+	.prose { padding-top: 3rem; color: var(--text-heading); font-size: 1.15rem; }
+	.prose :global(p) { margin-bottom: 2rem; }
+	@media (max-width: 700px) { .article-shell { padding: 5rem 0; } }
+</style>

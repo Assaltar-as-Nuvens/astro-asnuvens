@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sobre | Assaltar as Nuvens" description="Metodologia, equipe e compromisso do laboratório Assaltar as Nuvens.">
+	<main class="page-shell">
+		<header class="page-header"><p class="eyebrow">Sobre // método e pessoas</p><h1>Fazer junto é uma tecnologia.</h1><p class="lede">Assaltar as Nuvens é um laboratório de pesquisa e extensão que disputa a infraestrutura digital a partir dos territórios.</p></header>
+		<div class="content-grid">
+			<section><p class="eyebrow">01 // Geração Cidadã de Dados</p><h2>Conhecimento não é extração.</h2><p>Trabalhamos com Geração Cidadã de Dados: as perguntas, os instrumentos e os resultados são construídos com as pessoas que vivem o problema. A técnica deixa de ser caixa-preta e vira uma prática compartilhável.</p><p>Em oficinas, cadernos de campo e redes locais, pesquisamos como os dados reorganizam relações de poder. O que importa não é apenas produzir informação, mas decidir coletivamente onde ela fica, quem a lê e para que serve.</p></section>
+			<aside class="team-note"><p class="eyebrow">02 // Equipe</p><h2>Pesquisa com território.</h2><ul><li><strong>Pesquisador responsável</strong><span>coordenação, método e documentação</span></li><li><strong>Jovens bolsistas</strong><span>campo, oficinas e cuidado com os dados</span></li><li><strong>Parceiros locais</strong><span>saberes, demandas e decisão compartilhada</span></li></ul></aside>
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.page-shell { padding: 7rem 0; }
+	.page-header { max-width: 850px; padding-bottom: 5rem; border-bottom: 1px solid var(--border); }
+	.page-header h1 { margin: 1rem 0 2rem; text-transform: uppercase; }
+	.lede { color: var(--text-heading); font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.25; }
+	.content-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 6rem; padding-top: 5rem; }
+	.content-grid h2 { margin: 1rem 0 2rem; }
+	.content-grid section p:not(.eyebrow) { max-width: 680px; }
+	.team-note { border-left: 1px solid var(--accent-secondary); padding-left: 2rem; }
+	.team-note ul { padding: 0; margin: 2rem 0 0; list-style: none; }
+	.team-note li { display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid var(--border); padding: 1rem 0; }
+	.team-note strong { color: var(--text-heading); }
+	.team-note span { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; }
+	@media (max-width: 700px) { .page-shell { padding: 5rem 0; } .content-grid { grid-template-columns: 1fr; gap: 3rem; padding-top: 3rem; } }
+</style>

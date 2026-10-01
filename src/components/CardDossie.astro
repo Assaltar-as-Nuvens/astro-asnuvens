@@ -1,0 +1,30 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	pubDate: Date;
+	slug: string;
+}
+
+const { title, description, pubDate, slug } = Astro.props;
+const formattedDate = pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<article class="dossier-card">
+	<div>
+		<time class="meta" datetime={pubDate.toISOString()}>{formattedDate}</time>
+		<h2><a href={`/dossies/${slug}`}>{title}</a></h2>
+		<p>{description}</p>
+	</div>
+	<div class="read-link"><a href={`/dossies/${slug}`}>[ Ler Dossiê ] <span aria-hidden="true">-&gt;</span></a></div>
+</article>
+
+<style>
+	.dossier-card { display: flex; min-height: 280px; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); padding: 1.5rem; background: var(--bg-surface); transition: border-color 160ms ease, background 160ms ease; }
+	.dossier-card:hover { border-color: var(--accent-primary); background: #281b40; }
+	.meta { color: var(--accent-secondary); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; text-transform: uppercase; }
+	.dossier-card h2 { margin: 2rem 0 1rem; color: var(--text-heading); font-size: 1.5rem; line-height: 1.15; }
+	.dossier-card h2 a:hover { color: var(--accent-primary); }
+	.dossier-card p { margin-bottom: 0; color: var(--text-body); font-size: 0.95rem; }
+	.read-link { border-top: 1px solid rgba(91, 84, 112, 0.5); padding-top: 1rem; color: var(--accent-primary); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+</style>
