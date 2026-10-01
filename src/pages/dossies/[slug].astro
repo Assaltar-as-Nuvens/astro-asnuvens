@@ -1,7 +1,13 @@
 ---
+// ============================================================================
+// Página de leitura de um dossiê (rota dinâmica /dossies/[slug]).
+// ----------------------------------------------------------------------------
+// • Usa o Layout do portal → integrado ao ThemeToggle (Light/Dark/Contrast).
+// • A prosa do markdown é estilizada com variáveis semânticas (var(--ink), etc.).
+// ============================================================================
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import Layout from '../../layouts/Layout.astro';
 
 type Props = {
 	dossie: CollectionEntry<'dossies'>;
@@ -14,25 +20,75 @@ export async function getStaticPaths() {
 
 const { dossie } = Astro.props as Props;
 const { Content } = await render(dossie);
+const data = dossie.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<BaseLayout title={`${dossie.data.title} | Assaltar as Nuvens`} description={dossie.data.description}>
-	<main class="article-shell">
-		<article>
-			<header class="article-header"><p class="eyebrow">{dossie.data.category} // {dossie.data.status}</p><h1>{dossie.data.title}</h1><p class="lede">{dossie.data.description}</p><div class="meta">Por {dossie.data.author} / {dossie.data.pubDate.toLocaleDateString('pt-BR')}</div></header>
-			<div class="prose"><Content /></div>
-		</article>
-	</main>
-</BaseLayout>
+<Layout title={`${dossie.data.title} | Assaltar as Nuvens`} description={dossie.data.description}>
+	<!-- ============================================================ CABEÇALHO DO ARTIGO -->
+	<div class="border-b border-line">
+		<div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">{dossie.data.category} // {dossie.data.status}</p>
+			<h1 class="mt-4 text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">{dossie.data.title}</h1>
+			<p class="mt-6 text-lg leading-relaxed text-muted sm:text-xl">{dossie.data.description}</p>
+			<p class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+				<span>Autor: {dossie.data.author}</span>
+				<span aria-hidden="true">/</span>
+				<time datetime={dossie.data.pubDate.toISOString()}>{data}</time>
+			</p>
+		</div>
+	</div>
+
+	<!-- ============================================================ CORPO DO ARTIGO -->
+	<article class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+		<div class="prose-dossie"><Content /></div>
+	</article>
+</Layout>
 
 <style>
-	.article-shell { padding: 7rem 0; }
-	article { max-width: 820px; margin: 0 auto; }
-	.article-header { border-bottom: 1px solid var(--border); padding-bottom: 3rem; }
-	.article-header h1 { margin: 1rem 0 1.5rem; font-size: clamp(2.5rem, 7vw, 5.5rem); }
-	.lede { color: var(--text-heading); font-size: 1.35rem; line-height: 1.35; }
-	.meta { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.75rem; text-transform: uppercase; }
-	.prose { padding-top: 3rem; color: var(--text-heading); font-size: 1.15rem; }
-	.prose :global(p) { margin-bottom: 2rem; }
-	@media (max-width: 700px) { .article-shell { padding: 5rem 0; } }
+	/* Prosa do dossiê — tipografia editorial responsiva ao tema ativo */
+	.prose-dossie :global(p) {
+		margin: 0 0 1.75rem;
+		font-size: 1.15rem;
+		line-height: 1.75;
+		color: var(--muted);
+	}
+	.prose-dossie :global(h2) {
+		margin: 2.5rem 0 1rem;
+		font-size: 1.6rem;
+		line-height: 1.2;
+		text-transform: uppercase;
+		color: var(--ink);
+	}
+	.prose-dossie :global(h3) {
+		margin: 2rem 0 0.75rem;
+		font-size: 1.3rem;
+		color: var(--ink);
+	}
+	.prose-dossie :global(a) {
+		color: var(--primary);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.prose-dossie :global(blockquote) {
+		margin: 2rem 0;
+		border-left: 4px solid var(--primary);
+		padding-left: 1.25rem;
+		font-style: italic;
+		color: var(--ink);
+	}
+	.prose-dossie :global(ul),
+	.prose-dossie :global(ol) {
+		margin: 0 0 1.75rem;
+		padding-left: 1.5rem;
+		color: var(--muted);
+	}
+	.prose-dossie :global(code) {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		background: var(--line-soft);
+		padding: 0.1em 0.35em;
+	}
+	.prose-dossie :global(strong) {
+		color: var(--ink);
+	}
 </style>

@@ -1,10 +1,13 @@
 ---
 // ============================================================================
-// Página inicial (Início) — hero gráfico + manifesto + "Quem Somos" + CTAs.
+// Página inicial (Início) — hero gráfico (2 colunas + grade animada) + manifesto.
 // ----------------------------------------------------------------------------
-// Multipáginas: o conteúdo detalhado vive em /equipe, /projetos, /publicacoes
-// e /apoio. Aqui ficam a pergunta-manifesto em tipografia gigante, o resumo
-// institucional (Quem Somos), a ficha técnica e os atalhos.
+// • Coluna 1: pergunta-manifesto em tipografia display com blocos de marca-texto.
+// • Coluna 2: ilustração reservada (placeholder Òpèlè/Nuvem).
+// • Abaixo: resumo "Quem Somos", ficha técnica (ASN_001) e atalhos.
+//
+// OBS.: a assinatura "Laboratório Hacker Independente" NÃO aparece aqui no
+// corpo — ela vive apenas no Header (badge) e no Footer (Layout.astro).
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 
@@ -23,90 +26,89 @@ const btnContorno =
 >
 	<!-- ============================================================ HERO GRÁFICO -->
 	<section id="inicio" class="relative overflow-hidden border-b border-line" aria-labelledby="hero-titulo">
-		<!-- Arcos concêntricos decorativos (afrofuturista) — ocultos de leitores de tela -->
-		<svg
-			class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 text-primary/40"
-			viewBox="0 0 200 200"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1"
-			aria-hidden="true"
-		>
-			<circle cx="200" cy="0" r="40"></circle>
-			<circle cx="200" cy="0" r="80"></circle>
-			<circle cx="200" cy="0" r="120"></circle>
-			<circle cx="200" cy="0" r="160"></circle>
-			<circle cx="200" cy="0" r="200"></circle>
-		</svg>
+		<!-- Grade técnica animada (topologia de rede) — CSS puro, decorativa -->
+		<div class="bg-grid-anim pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
 
-		<div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-24">
-			<!-- Faixa de metadados -->
-			<div class="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft pb-5">
-				<p class="inline-flex items-center gap-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ink">
-					<span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-					Laboratório Hacker Independente
-				</p>
+		<div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16">
+			<!-- Coluna 1: texto -->
+			<div>
 				<p class="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-faint">Campinas-SP · Brasil · ASN_001</p>
+
+				<h1 id="hero-titulo" class="mt-6">
+					<img
+						src="/logo_capa.png"
+						alt=""
+						class="h-auto w-full max-w-sm"
+						width="1414"
+						height="353"
+					/>
+					<!-- Texto acessível do título (a imagem é decorativa) -->
+					<span class="sr-only">Assaltar as Nuvens — Laboratório Hacker Independente</span>
+				</h1>
+
+				<p class="mt-8 text-[clamp(2rem,5vw,4.75rem)] font-light uppercase leading-[0.95] tracking-tight text-ink">
+					Quem controla as
+					<mark class="bg-primary px-2 text-on-accent">tecnologias</mark>
+					que organizam nossas
+					<mark class="bg-secondary px-2 text-on-accent">vidas</mark>?
+				</p>
 			</div>
 
-			<h1 id="hero-titulo" class="mt-10">
-				<img
-					src="/logo_capa.png"
-					alt=""
-					class="h-auto w-full max-w-2xl"
-					width="1414"
-					height="353"
-				/>
-				<!-- Texto acessível do título (a imagem é decorativa) -->
-				<span class="sr-only">Assaltar as Nuvens — Laboratório Hacker Independente</span>
-			</h1>
-
-			<!-- Pergunta-manifesto em tipografia gigante -->
-			<p class="mt-10 max-w-5xl text-[clamp(2.25rem,7.5vw,5.5rem)] font-light uppercase leading-[0.95] tracking-tight text-ink">
-				Quem controla as
-				<mark class="bg-primary px-2 text-on-accent">tecnologias</mark>
-				que organizam nossas
-				<mark class="bg-secondary px-2 text-on-accent">vidas</mark>?
-			</p>
-
-			<!-- Grid assimétrico: Quem Somos (7 col) + Ficha Técnica (5 col) -->
-			<div class="mt-16 grid gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
-				<article class="lg:col-span-7">
-					<h2 class="font-mono text-[0.72rem] uppercase tracking-[0.25em] text-faint">Quem somos?</h2>
-					<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-						O Assaltar as Nuvens é um laboratório independente de comunicação e experimentação tecnopolítica que
-						aproxima tecnologia, território, educação popular e justiça ambiental. Investigamos e experimentamos
-						formas de tornar visíveis as infraestruturas digitais que normalmente permanecem escondidas — servidores,
-						redes, dados e sistemas — e criar possibilidades de apropriação tecnológica a partir dos próprios
-						territórios. Por meio de pesquisa, formação e experimentação prática, trabalhamos para transformar
-						usuários em participantes, dados em conhecimento e tecnologia em ferramenta de autonomia. Assaltar as
-						Nuvens é abrir a caixa-preta da tecnologia e disputar quem pode compreendê-la, construí-la e transformá-la.
-					</p>
-				</article>
-
-				<aside class="self-start border border-line bg-panel lg:col-span-5" aria-label="Ficha do laboratório">
-					<p class="border-b border-line px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink">
-						ASN_001 // Ficha Técnica
-					</p>
-					<dl class="px-4 py-1 font-mono text-[0.78rem]">
-						<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
-							<dt class="uppercase text-faint">frente</dt>
-							<dd class="m-0 text-right text-ink">infraestrutura digital</dd>
-						</div>
-						<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
-							<dt class="uppercase text-faint">método</dt>
-							<dd class="m-0 text-right text-ink">pesquisa + formação + prática</dd>
-						</div>
-						<div class="flex justify-between gap-4 py-2.5">
-							<dt class="uppercase text-faint">tese</dt>
-							<dd class="m-0 text-right text-ink">infraestrutura é política</dd>
-						</div>
-					</dl>
-				</aside>
+			<!-- Coluna 2: ilustração -->
+			<div>
+				<!-- Placeholder: Ilustração Òpèlè/Nuvem -->
+				<div class="aspect-square w-full border border-line bg-panel" aria-hidden="true">
+					<span class="flex h-full items-center justify-center px-6 text-center font-mono text-xs uppercase tracking-[0.22em] text-faint">
+						ilustração · òpèlè / nuvem
+					</span>
+				</div>
 			</div>
+		</div>
+	</section>
 
-			<!-- CTAs para as demais páginas -->
-			<div class="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+	<!-- ============================================================ QUEM SOMOS -->
+	<section id="quem-somos" class="border-b border-line" aria-labelledby="quem-somos-titulo">
+		<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-14">
+			<article class="lg:col-span-7">
+				<h2 id="quem-somos-titulo" class="font-mono text-[0.72rem] uppercase tracking-[0.25em] text-faint">Quem somos?</h2>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+					O Assaltar as Nuvens é um laboratório independente de comunicação e experimentação tecnopolítica que
+					aproxima tecnologia, território, educação popular e justiça ambiental. Investigamos e experimentamos
+					formas de tornar visíveis as infraestruturas digitais que normalmente permanecem escondidas — servidores,
+					redes, dados e sistemas — e criar possibilidades de apropriação tecnológica a partir dos próprios
+					territórios. Por meio de pesquisa, formação e experimentação prática, trabalhamos para transformar
+					usuários em participantes, dados em conhecimento e tecnologia em ferramenta de autonomia. Assaltar as
+					Nuvens é abrir a caixa-preta da tecnologia e disputar quem pode compreendê-la, construí-la e transformá-la.
+				</p>
+			</article>
+
+			<aside class="self-start border border-line bg-panel lg:col-span-5" aria-label="Ficha do laboratório">
+				<p class="border-b border-line px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink">
+					ASN_001 // Ficha Técnica
+				</p>
+				<dl class="px-4 py-1 font-mono text-[0.78rem]">
+					<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
+						<dt class="uppercase text-faint">frente</dt>
+						<dd class="m-0 text-right text-ink">infraestrutura digital</dd>
+					</div>
+					<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
+						<dt class="uppercase text-faint">método</dt>
+						<dd class="m-0 text-right text-ink">pesquisa + formação + prática</dd>
+					</div>
+					<div class="flex justify-between gap-4 py-2.5">
+						<dt class="uppercase text-faint">tese</dt>
+						<dd class="m-0 text-right text-ink">infraestrutura é política</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
+	</section>
+
+	<!-- ============================================================ ATALHOS -->
+	<section id="contato" class="border-b border-line" aria-labelledby="cta-titulo">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<h2 id="cta-titulo" class="font-mono text-[0.72rem] uppercase tracking-[0.25em] text-faint">Explore o laboratório</h2>
+			<div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
 				<a class={btnPrimario} href="/projetos">
 					Conhecer a Cartografia
 					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
@@ -141,3 +143,23 @@ const btnContorno =
 		</div>
 	</section>
 </Layout>
+
+<style>
+	/* Grade técnica animada (topologia de rede) — CSS puro, tema-consciente.
+	   `prefers-reduced-motion` já pausa a animação via global.css. */
+	.bg-grid-anim {
+		background-image: linear-gradient(to right, var(--line-soft) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px);
+		background-size: 40px 40px;
+		animation: grade-drift 18s linear infinite;
+	}
+
+	@keyframes grade-drift {
+		from {
+			background-position: 0 0;
+		}
+		to {
+			background-position: 40px 40px;
+		}
+	}
+</style>
