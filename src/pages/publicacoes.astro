@@ -1,0 +1,137 @@
+---
+// ============================================================================
+// Página Publicações e Mídia.
+// ----------------------------------------------------------------------------
+// Seções:
+//   01 · Dossiês e Artigos (grid de publicações + relatórios PIBIC)
+//   02 · Na Mídia (destaque g1 Campinas)
+//   03 · A Roça Virtual (banner → https://jardim.asnuvens.net.br)
+// ============================================================================
+import Layout from '../layouts/Layout.astro';
+import TituloSecao from '../components/TituloSecao.astro';
+
+// Publicações (edite aqui; `href: null` renderiza o selo "em breve")
+const publicacoes = [
+	{
+		tipo: 'Dossiê',
+		titulo: 'Assaltar as Nuvens: Comunicação e Alienação Técnica',
+		descricao:
+			'O manifesto fundacional do laboratório. Uma investigação macroanalítica sobre colonialismo digital e táticas de marronagem para a apropriação tecnológica.',
+		href: '/dossies/00-manifesto',
+	},
+	{
+		tipo: 'Dossiê',
+		titulo: 'Colonialismo de dados e a ficção da nuvem',
+		descricao: 'Uma leitura situada das infraestruturas que capturam território, trabalho e memória.',
+		href: '/dossies/colonialismo-de-dados',
+	},
+	{
+		tipo: 'Dossiê',
+		titulo: 'Marronagem digital: fugir, hospedar, cuidar',
+		descricao: 'Práticas coletivas para recuperar autonomia onde a plataforma promete conveniência.',
+		href: '/dossies/marronagem-digital',
+	},
+	{
+		tipo: 'Relatório · PIBIC',
+		titulo: 'Infraestrutura comunitária no Campo Belo',
+		descricao: 'Documentação técnica do Kit-Soberania e da rede local: montagem, custos e aprendizados das oficinas.',
+		href: null,
+	},
+];
+---
+
+<Layout
+	title="Publicações e Mídia | Assaltar as Nuvens"
+	description="Dossiês, relatórios de infraestrutura (PIBIC), presença na mídia e o jardim digital A Roça Virtual."
+>
+	<!-- ============================================================ CABEÇALHO DA PÁGINA -->
+	<div class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">Assaltar as Nuvens // Publicações</p>
+			<h1 class="mt-4 max-w-4xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-6xl">
+				Publicações
+				<span class="block text-primary">e Mídia</span>
+			</h1>
+		</div>
+	</div>
+
+	<!-- ============================================================ 01 // DOSSIÊS E ARTIGOS -->
+	<section aria-labelledby="publicacoes-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="01" titulo="Dossiês e Artigos" id="publicacoes-titulo" />
+
+			<ul class="mt-12 grid gap-4 md:grid-cols-2">
+				{
+					publicacoes.map((pub) => (
+						<li class="flex flex-col border border-line bg-panel p-6">
+							<p class="font-mono text-xs uppercase tracking-[0.22em] text-secondary">{pub.tipo}</p>
+							<h2 class="mt-4 text-xl font-medium uppercase tracking-wide text-ink">{pub.titulo}</h2>
+							<p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{pub.descricao}</p>
+							<div class="mt-5 border-t border-line-soft pt-4 font-mono text-xs uppercase tracking-wider">
+								{
+									pub.href ? (
+										<a
+											class="inline-flex items-center gap-1 text-primary transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
+											href={pub.href}
+										>
+											Ler dossiê <span aria-hidden="true">→</span>
+										</a>
+									) : (
+										<span class="text-faint">em breve</span>
+									)
+								}
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<!-- ============================================================ 02 // NA MÍDIA -->
+	<section aria-labelledby="midia-titulo" class="border-b border-line">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="02" titulo="Na Mídia" id="midia-titulo" />
+
+			<!-- TODO: adicionar a URL da reportagem do g1 Campinas -->
+			<article class="mt-12 border border-line bg-panel p-6 sm:p-8">
+				<div class="flex flex-wrap items-center gap-3">
+					<p class="font-mono text-xs uppercase tracking-[0.22em] text-secondary">g1 · Campinas</p>
+					<p class="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-faint">reportagem</p>
+				</div>
+				<h2 class="mt-4 max-w-2xl text-2xl font-light uppercase leading-tight tracking-wide text-ink sm:text-3xl">
+					Jovens do Campo Belo montam servidor e mapeiam o racismo ambiental
+				</h2>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+					Reportagem acompanha a juventude do território na montagem da infraestrutura local e na produção de dados
+					sobre ilhas de calor, alagamentos e os problemas climáticos que marcam o bairro.
+				</p>
+			</article>
+		</div>
+	</section>
+
+	<!-- ============================================================ 03 // A ROÇA VIRTUAL -->
+	<section aria-labelledby="roca-titulo">
+		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+			<TituloSecao numero="03" titulo="A Roça Virtual" id="roca-titulo" />
+
+			<a
+				href="https://jardim.asnuvens.net.br"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group mt-12 block border border-line bg-panel p-6 transition-colors hover:border-primary sm:p-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+			>
+				<p class="font-mono text-xs uppercase tracking-[0.22em] text-primary">digital garden · Quartz</p>
+				<h2 class="mt-4 text-3xl font-light uppercase leading-tight tracking-wide text-ink sm:text-5xl">A Roça Virtual</h2>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+					Nosso ecossistema de notas abertas: reflexões, cadernos de campo e protocolos que cultivam conhecimento
+					livre em permanente germinação.
+				</p>
+				<p class="mt-6 inline-flex items-center gap-2 font-mono text-sm text-secondary transition-colors group-hover:text-primary">
+					jardim.asnuvens.net.br <span aria-hidden="true">→</span>
+					<span class="sr-only">(abre em nova aba)</span>
+				</p>
+			</a>
+		</div>
+	</section>
+</Layout>

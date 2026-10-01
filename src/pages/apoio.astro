@@ -3,8 +3,8 @@
 // Página Apoio e Parcerias — eixos de atuação + formas de contribuir.
 // ----------------------------------------------------------------------------
 // Seções:
-//   01 · Eixos de Atuação (Combate ao Racismo Ambiental, Autonomia, Oportunidades)
-//   02 · Como Apoiar (doações de infraestrutura, ONGs, editais)
+//   01 · Eixos de Atuação (Racismo Ambiental, Autonomia, Oportunidades)
+//   02 · Como Apoiar (doação de hardware, parcerias institucionais, captação)
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import TituloSecao from '../components/TituloSecao.astro';
@@ -33,23 +33,23 @@ const eixos = [
 // Formas de contribuir
 const apoios = [
 	{
-		titulo: 'Doações de Infraestrutura',
-		texto: 'Equipamentos como Raspberry Pi, modems, servidores locais, cabos e periféricos compõem o Kit-Soberania usado nas oficinas. Doações de hardware (novo ou em bom estado) ampliam diretamente o alcance das formações.',
+		titulo: 'Doação de Hardware e Infraestrutura',
+		texto: 'Raspberry Pi, modems, servidores locais, cabos e periféricos compõem o Kit-Soberania usado nas oficinas. Equipamentos novos ou em bom estado ampliam diretamente o alcance das formações.',
 	},
 	{
-		titulo: 'Parcerias com ONGs e Coletivos',
-		texto: 'Atuamos em rede com organizações do território, escolas e coletivos de tecnologia. Se a sua organização trabalha com juventude, educação popular ou justiça climática, vamos construir uma ação conjunta.',
+		titulo: 'Parcerias Institucionais',
+		texto: 'Atuamos em rede com ONGs, coletivos, escolas e universidades. Se a sua instituição trabalha com juventude, educação popular ou justiça climática, vamos construir uma ação conjunta no território.',
 	},
 	{
-		titulo: 'Editais Culturais e Tecnológicos',
-		texto: 'Buscamos fomento via editais de cultura, ciência e tecnologia. Apoiadores institucionais, fundações e empresas podem financiar ciclos de oficinas, bolsas para jovens e a manutenção do dashboard comunitário.',
+		titulo: 'Captação de Recursos e Editais',
+		texto: 'Buscamos fomento via editais de cultura, ciência e tecnologia. Apoiadores e fundações podem financiar ciclos de oficinas, bolsas para jovens e a manutenção do dashboard comunitário.',
 	},
 ];
 ---
 
 <Layout
 	title="Apoio e Parcerias | Assaltar as Nuvens"
-	description="Eixos de atuação do laboratório e formas de apoiar: doações de infraestrutura, parcerias com ONGs e editais culturais e tecnológicos."
+	description="Eixos de atuação do laboratório e formas de apoiar: doação de hardware, parcerias institucionais e captação de recursos via editais."
 >
 	<!-- ============================================================ CABEÇALHO DA PÁGINA -->
 	<div class="border-b border-line">
@@ -67,9 +67,9 @@ const apoios = [
 		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
 			<TituloSecao numero="01" titulo="Eixos de Atuação" id="eixos-titulo" />
 
-			<h3 class="mt-10 max-w-3xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
+			<h2 class="mt-10 max-w-3xl text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
 				Qual a Nossa Importância?
-			</h3>
+			</h2>
 
 			<ol class="mt-12">
 				{

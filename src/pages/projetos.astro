@@ -4,7 +4,7 @@
 // ----------------------------------------------------------------------------
 // Seções:
 //   01 · Projeto em Destaque (Cartografia + painel Kit // Soberania)
-//   02 · Dados do Território (Campo Belo + métricas)
+//   02 · Dados do Território (Campo Belo + vídeo vertical 9:16 + métricas)
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import TituloSecao from '../components/TituloSecao.astro';
@@ -39,10 +39,10 @@ const metricas = [
 
 			<div class="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
 				<article>
-					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
+					<h2 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
 						Cartografia
 						<span class="block text-secondary">Climática Periférica</span>
-					</h3>
+					</h2>
 					<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
 						Estamos capacitando a juventude do Campo Belo (jovens de 15 a 29 anos) para construir suas próprias
 						infraestruturas tecnológicas. Através da metodologia de Geração Cidadã de Dados (GCD), unimos educação
@@ -87,7 +87,8 @@ const metricas = [
 		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
 			<TituloSecao numero="02" titulo="Dados do Território" id="campo-belo-titulo" />
 
-			<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+			<!-- Texto + vídeo vertical (9:16) -->
+			<div class="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
 				<article>
 					<h3 class="text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">
 						O Bairro
@@ -101,21 +102,42 @@ const metricas = [
 					</p>
 				</article>
 
-				<ul class="grid border border-line sm:grid-cols-3" aria-label="Indicadores do Campo Belo">
-					{
-						metricas.map((metrica) => (
-							<li class="border-b border-line bg-panel p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-								<p class={`font-mono text-[0.65rem] uppercase tracking-[0.22em] ${metrica.acento}`}>indicador {metrica.id}</p>
-								<p class="mt-6 text-6xl font-thin leading-none tracking-tight text-ink sm:text-7xl lg:text-8xl">
-									{metrica.valor}
-									<span class={`ml-1 align-baseline text-[0.45em] font-normal ${metrica.acento}`}>{metrica.unidade}</span>
-								</p>
-								<p class="mt-4 border-t border-line-soft pt-4 text-sm leading-relaxed text-muted">{metrica.texto}</p>
-							</li>
-						))
-					}
-				</ul>
+				<!-- Vídeo explicativo vertical (loop) — substitua o src pelo arquivo real -->
+				<figure class="mx-auto w-60 sm:w-64">
+					<div class="aspect-[9/16] overflow-hidden border border-line bg-panel">
+						<video
+							class="h-full w-full object-cover"
+							autoplay
+							loop
+							muted
+							playsinline
+							aria-label="Vídeo explicativo: a juventude do Campo Belo montando o servidor e mapeando o território"
+							data-video-campo-belo
+						>
+							<!-- Placeholder: substitua pelo caminho real do vídeo -->
+							<source src="/videos/campo-belo-placeholder.mp4" type="video/mp4" />
+							Seu navegador não suporta vídeo HTML5.
+						</video>
+					</div>
+					<figcaption class="mt-3 font-mono text-[0.68rem] uppercase tracking-wider text-faint">vídeo · território em campo</figcaption>
+				</figure>
 			</div>
+
+			<!-- Métricas gigantes -->
+			<ul class="mt-12 grid border border-line sm:grid-cols-3" aria-label="Indicadores do Campo Belo">
+				{
+					metricas.map((metrica) => (
+						<li class="border-b border-line bg-panel p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+							<p class={`font-mono text-[0.65rem] uppercase tracking-[0.22em] ${metrica.acento}`}>indicador {metrica.id}</p>
+							<p class="mt-6 text-6xl font-thin leading-none tracking-tight text-ink sm:text-7xl lg:text-8xl">
+								{metrica.valor}
+								<span class={`ml-1 align-baseline text-[0.45em] font-normal ${metrica.acento}`}>{metrica.unidade}</span>
+							</p>
+							<p class="mt-4 border-t border-line-soft pt-4 text-sm leading-relaxed text-muted">{metrica.texto}</p>
+						</li>
+					))
+				}
+			</ul>
 
 			<p class="mt-8 border-l-4 border-primary bg-panel px-4 py-3 font-mono text-[0.78rem] uppercase tracking-wider text-ink">
 				resistência no território — mães solo e lideranças femininas na luta por direitos
@@ -123,3 +145,12 @@ const metricas = [
 		</div>
 	</section>
 </Layout>
+
+<script>
+	// Acessibilidade: pausa o vídeo em loop para usuários sensíveis a movimento.
+	const video = document.querySelector('[data-video-campo-belo]');
+	if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		video.pause();
+		video.removeAttribute('autoplay');
+	}
+</script>
