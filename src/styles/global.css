@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Variantes de tema: habilitam os prefixos `dark:` e `contrast:` do Tailwind,
+   respondendo ao atributo data-theme no <html> (controlado pelo ThemeToggle).
+   Assim, classes como `dark:bg-zinc-900` funcionam de forma nativa. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant contrast (&:where([data-theme="contrast"], [data-theme="contrast"] *));
+
 /* ============================================================================
    ASSALTAR AS NUVENS — Design System (temas) + acessibilidade (WCAG)
    ----------------------------------------------------------------------------
