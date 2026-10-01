@@ -1,0 +1,87 @@
+---
+// ============================================================================
+// Layout — chassi de todas as páginas do portal.
+// ----------------------------------------------------------------------------
+// Responsabilidades:
+//   • <html> dinâmico (lang + data-theme inicial)
+//   • <head> com metadados + script inline que aplica o tema salvo ANTES do
+//     primeiro paint (evita "flash" de tema errado)
+//   • Link "Pular para o conteúdo principal" (acessível, visível no foco)
+//   • Navegação, conteúdo (slot) e rodapé
+//
+// COMO USAR em uma página:
+//   ---
+//   import Layout from '../layouts/Layout.astro';
+//   ---
+//   <Layout title="..." description="..."> ...conteúdo... </Layout>
+// ============================================================================
+import '../styles/global.css';
+import Navegacao from '../components/Navegacao.astro';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const ano = new Date().getFullYear();
+const email = 'contato@asnuvens.net.br';
+---
+
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!--
+			Aplica o tema salvo no localStorage antes do primeiro paint.
+			`is:inline` mantém o script cru (sem bundling) e síncrono no <head>.
+		-->
+		<script is:inline>
+			(function () {
+				try {
+					var tema = localStorage.getItem('asn-theme');
+					if (tema !== 'dark' && tema !== 'contrast') tema = 'light';
+					document.documentElement.setAttribute('data-theme', tema);
+				} catch (e) {
+					/* localStorage indisponível: mantém o padrão claro */
+				}
+			})();
+		</script>
+	</head>
+
+	<body class="min-h-screen bg-paper text-ink">
+		<!-- Link de salto: aparece apenas quando recebe foco (teclado/leitor de tela) -->
+		<a
+			href="#conteudo"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-paper"
+		>
+			Pular para o conteúdo principal
+		</a>
+
+		<Navegacao />
+
+		<main id="conteudo">
+			<slot />
+		</main>
+
+		<footer class="border-t border-line">
+			<div
+				class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 font-mono text-[0.7rem] uppercase tracking-wider text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8"
+			>
+				<p class="m-0">ASN // Laboratório Hacker Independente</p>
+				<p class="m-0">© {ano} Assaltar as Nuvens</p>
+				<a class="transition-colors hover:text-primary" href={`mailto:${email}`}>{email}</a>
+			</div>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,27 @@
+---
+// ============================================================================
+// TituloSecao — título numerado reutilizável de uma seção.
+// ----------------------------------------------------------------------------
+// Renderiza: `{numero} // {titulo}` como <h2> com id (usado em aria-labelledby).
+// Os caracteres técnicos `//` são puramente decorativos → aria-hidden.
+//
+// COMO USAR:
+//   <TituloSecao numero="01" titulo="Nosso Fundador" id="fundador-titulo" />
+//
+// O número continua legível por leitores de tela ("01 Nosso Fundador");
+// apenas as barras `//` são ocultas da leitura.
+// ============================================================================
+interface Props {
+	numero: string;
+	titulo: string;
+	id: string;
+}
+
+const { numero, titulo, id } = Astro.props;
+---
+
+<h2 id={id} class="font-mono text-xs uppercase tracking-[0.25em] text-muted sm:text-sm">
+	<span class="text-primary">{numero}</span>
+	<span aria-hidden="true"> // </span>
+	{titulo}
+</h2>

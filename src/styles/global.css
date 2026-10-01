@@ -1,155 +1,136 @@
-/*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+@import "tailwindcss";
 
+/* ============================================================================
+   ASSALTAR AS NUVENS — Design System (temas) + acessibilidade (WCAG)
+   ----------------------------------------------------------------------------
+   COMO FUNCIONA:
+   1. As variáveis SEMÂNTICAS (--paper, --ink, --primary...) mudam de valor
+      conforme o atributo `data-theme` no <html> (light | dark | contrast).
+   2. O bloco `@theme inline` mapeia cada variável semântica para uma UTILITY
+      do Tailwind: bg-paper, text-ink, border-line, text-primary, etc.
+   3. POR ISSO: nunca use cores fixas (ex.: text-purple-300) nos componentes.
+      Use sempre as utilities semânticas para o tema ser respeitado.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Variáveis semânticas por tema
+   ------------------------------------------------------------------------- */
+
+/* Tema claro (padrão) — off-white + texto escuro + roxo/azul claros */
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--paper: #f8fafc; /* fundo (slate-50) */
+	--panel: #ffffff; /* superfície elevada (cartões/tabelas) */
+	--ink: #0f172a; /* texto principal (slate-900) */
+	--muted: #334155; /* texto corrido (slate-700) */
+	--faint: #64748b; /* rótulos discretos (slate-500) */
+	--line: #0f172a; /* borda forte (1px preto) */
+	--line-soft: #e2e8f0; /* divisória fina (slate-200) */
+	--primary: #c59dff; /* destaque 1 — roxo claro */
+	--secondary: #a2d4e2; /* destaque 2 — azul claro */
+	--on-accent: #0f172a; /* texto sobre fundo de destaque */
+	--focus: #c59dff; /* anel de foco */
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
+
+/* Tema escuro — zinc profundo + texto claro, mantém roxo/azul claros */
+[data-theme='dark'] {
+	--paper: #09090b; /* zinc-950 */
+	--panel: #18181b; /* zinc-900 */
+	--ink: #f4f4f5; /* zinc-100 */
+	--muted: #d4d4d8; /* zinc-300 */
+	--faint: #a1a1aa; /* zinc-400 */
+	--line: #f4f4f5;
+	--line-soft: #27272a; /* zinc-800 */
+	--primary: #c59dff;
+	--secondary: #a2d4e2;
+	--on-accent: #0f172a;
+	--focus: #c59dff;
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
+
+/* Tema de alto contraste — preto/branco + amarelo/verde (WCAG AAA, daltônico-safe) */
+[data-theme='contrast'] {
+	--paper: #000000;
+	--panel: #000000;
+	--ink: #ffffff;
+	--muted: #ffffff;
+	--faint: #ffffff;
+	--line: #eab308; /* amarelo queimado — bordas */
+	--line-soft: #ffffff;
+	--primary: #eab308; /* amarelo queimado — links/destaques */
+	--secondary: #10b981; /* verde esmeralda */
+	--on-accent: #000000;
+	--focus: #eab308;
 }
-body {
-	font-family: "Atkinson", sans-serif;
-	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+
+/* ----------------------------------------------------------------------------
+   2. Mapeamento para utilities do Tailwind
+   ------------------------------------------------------------------------- */
+
+@theme {
+	/* Tipografia geométrica (fina e ampla), com fallback seguro */
+	--font-sans: 'Avenir Next', 'Avenir', 'Futura', 'Helvetica Neue', 'Segoe UI',
+		system-ui, -apple-system, sans-serif;
+	--font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco,
+		'Liberation Mono', Consolas, monospace;
 }
-main {
-	width: 720px;
-	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+
+@theme inline {
+	--color-paper: var(--paper);
+	--color-panel: var(--panel);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-faint: var(--faint);
+	--color-line: var(--line);
+	--color-line-soft: var(--line-soft);
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-on-accent: var(--on-accent);
+	--color-focus: var(--focus);
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.2;
-}
-h1 {
-	font-size: 3.052em;
-}
-h2 {
-	font-size: 2.441em;
-}
-h3 {
-	font-size: 1.953em;
-}
-h4 {
-	font-size: 1.563em;
-}
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
-a {
-	color: var(--accent);
-}
-a:hover {
-	color: var(--accent);
-}
-p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-}
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
-@media (max-width: 720px) {
-	body {
-		font-size: 18px;
+
+/* ----------------------------------------------------------------------------
+   3. Estilos base + acessibilidade
+   ------------------------------------------------------------------------- */
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
 	}
-	main {
-		padding: 1em;
+
+	body {
+		background-color: var(--paper);
+		color: var(--ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		font-synthesis: none;
+	}
+
+	/* Seleção de texto em alto contraste (sempre ink sobre paper) */
+	::selection {
+		background-color: var(--ink);
+		color: var(--paper);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 3px;
+	}
+
+	/* Respeita usuários sensíveis a movimento */
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
 	}
 }
 
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
-	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
-	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-	white-space: nowrap;
+/* Textura editorial de halftone (DECORATIVA — use dentro de container com aria-hidden) */
+.bg-dots {
+	background-image: radial-gradient(currentColor 1px, transparent 1px);
+	background-size: 20px 20px;
 }

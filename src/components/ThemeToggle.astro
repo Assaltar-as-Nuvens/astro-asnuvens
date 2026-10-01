@@ -1,0 +1,98 @@
+---
+// ============================================================================
+// ThemeToggle — botão que alterna entre 3 temas: light → dark → contrast.
+// ----------------------------------------------------------------------------
+// • A preferência é salva em `localStorage` (chave "asn-theme").
+// • O tema é aplicado como atributo `data-theme` no <html>.
+// • Mostra o ícone do PRÓXIMO tema (preview do que o clique ativa).
+//
+// COMO EXPANDIR: adicione um novo tema no array TEMAS (no <script>) e crie o
+// par <span data-theme-icon="..."> correspondente no markup.
+// ============================================================================
+---
+
+<button
+	type="button"
+	data-theme-toggle
+	aria-label="Ativar tema escuro"
+	title="Alternar tema de cores"
+	class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+>
+	<!-- Sol — tema claro -->
+	<span data-theme-icon="light" hidden aria-hidden="true">
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="12" cy="12" r="4"></circle>
+			<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+		</svg>
+	</span>
+
+	<!-- Lua — tema escuro -->
+	<span data-theme-icon="dark" hidden aria-hidden="true">
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+		</svg>
+	</span>
+
+	<!-- Círculo meio-preenchido (símbolo de contraste) — tema alto contraste -->
+	<span data-theme-icon="contrast" hidden aria-hidden="true">
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<circle cx="12" cy="12" r="8.5"></circle>
+			<path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"></path>
+		</svg>
+	</span>
+
+	<!-- Região ao vivo: anuncia a mudança de tema a leitores de tela -->
+	<span class="sr-only" aria-live="polite" data-theme-status></span>
+</button>
+
+<script>
+	const KEY = 'asn-theme';
+	const TEMAS = ['light', 'dark', 'contrast'];
+	const ROTULOS = {
+		light: 'Ativar tema claro',
+		dark: 'Ativar tema escuro',
+		contrast: 'Ativar tema de alto contraste',
+	};
+	const NOMES = {
+		light: 'claro',
+		dark: 'escuro',
+		contrast: 'de alto contraste',
+	};
+
+	const botao = document.querySelector('[data-theme-toggle]');
+	const status = document.querySelector('[data-theme-status]');
+	const icones = Array.from(document.querySelectorAll('[data-theme-icon]'));
+
+	// Tema atualmente aplicado no <html>.
+	const temaAtual = () => document.documentElement.getAttribute('data-theme') || 'light';
+
+	// Aplica o tema, persiste e atualiza a interface do botão.
+	const aplicar = (tema) => {
+		document.documentElement.setAttribute('data-theme', tema);
+		try {
+			localStorage.setItem(KEY, tema);
+		} catch (e) {
+			/* armazenamento indisponível: segue sem persistir */
+		}
+		atualizarInterface(tema);
+		if (status) status.textContent = `Tema ${NOMES[tema]} ativado`;
+	};
+
+	// Exibe o ícone do PRÓXIMO tema e ajusta o rótulo acessível da ação.
+	const atualizarInterface = (tema) => {
+		const idx = TEMAS.indexOf(tema);
+		const proximo = TEMAS[(idx + 1) % TEMAS.length];
+		icones.forEach((el) => {
+			el.hidden = el.dataset.themeIcon !== proximo;
+		});
+		botao.setAttribute('aria-label', ROTULOS[proximo]);
+	};
+
+	botao.addEventListener('click', () => {
+		const idx = TEMAS.indexOf(temaAtual());
+		aplicar(TEMAS[(idx + 1) % TEMAS.length]);
+	});
+
+	// Sincroniza com o tema já aplicado no <head> do Layout.
+	atualizarInterface(temaAtual());
+</script>
