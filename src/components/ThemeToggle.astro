@@ -1,6 +1,6 @@
 ---
 // ============================================================================
-// ThemeToggle — botão que alterna entre 3 temas: light → dark → contrast.
+// ThemeToggle — botão que alterna entre os temas light e dark.
 // ----------------------------------------------------------------------------
 // • A preferência é salva em `localStorage` (chave "asn-theme").
 // • O tema é aplicado como atributo `data-theme` no <html>.
@@ -33,42 +33,34 @@
 		</svg>
 	</span>
 
-	<!-- Círculo meio-preenchido (símbolo de contraste) — tema alto contraste -->
-	<span data-theme-icon="contrast" hidden aria-hidden="true">
-		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-			<circle cx="12" cy="12" r="8.5"></circle>
-			<path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"></path>
-		</svg>
-	</span>
-
 	<!-- Região ao vivo: anuncia a mudança de tema a leitores de tela -->
 	<span class="sr-only" aria-live="polite" data-theme-status></span>
 </button>
 
 <script>
+	type Tema = 'light' | 'dark';
 	const KEY = 'asn-theme';
-	const TEMAS = ['light', 'dark', 'contrast'];
-	const ROTULOS = {
+	const TEMAS: Tema[] = ['light', 'dark'];
+	const ROTULOS: Record<Tema, string> = {
 		light: 'Ativar tema claro',
 		dark: 'Ativar tema escuro',
-		contrast: 'Ativar tema de alto contraste',
 	};
-	const NOMES = {
+	const NOMES: Record<Tema, string> = {
 		light: 'claro',
 		dark: 'escuro',
-		contrast: 'de alto contraste',
 	};
 
-	const botao = document.querySelector('[data-theme-toggle]');
-	const status = document.querySelector('[data-theme-status]');
-	const icones = Array.from(document.querySelectorAll('[data-theme-icon]'));
+	const botao = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const status = document.querySelector<HTMLElement>('[data-theme-status]');
+	const icones = Array.from(document.querySelectorAll<HTMLElement>('[data-theme-icon]'));
 
 	// Tema atualmente aplicado no <html>.
-	const temaAtual = () => document.documentElement.getAttribute('data-theme') || 'light';
+	const temaAtual = (): Tema => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 
 	// Aplica o tema, persiste e atualiza a interface do botão.
-	const aplicar = (tema) => {
+	const aplicar = (tema: Tema) => {
 		document.documentElement.setAttribute('data-theme', tema);
+		document.documentElement.classList.toggle('dark', tema === 'dark');
 		try {
 			localStorage.setItem(KEY, tema);
 		} catch (e) {
@@ -79,16 +71,16 @@
 	};
 
 	// Exibe o ícone do PRÓXIMO tema e ajusta o rótulo acessível da ação.
-	const atualizarInterface = (tema) => {
+	const atualizarInterface = (tema: Tema) => {
 		const idx = TEMAS.indexOf(tema);
 		const proximo = TEMAS[(idx + 1) % TEMAS.length];
 		icones.forEach((el) => {
 			el.hidden = el.dataset.themeIcon !== proximo;
 		});
-		botao.setAttribute('aria-label', ROTULOS[proximo]);
+		botao?.setAttribute('aria-label', ROTULOS[proximo]);
 	};
 
-	botao.addEventListener('click', () => {
+	botao?.addEventListener('click', () => {
 		const idx = TEMAS.indexOf(temaAtual());
 		aplicar(TEMAS[(idx + 1) % TEMAS.length]);
 	});

@@ -3,8 +3,7 @@
 /* Variantes de tema: habilitam os prefixos `dark:` e `contrast:` do Tailwind,
    respondendo ao atributo data-theme no <html> (controlado pelo ThemeToggle).
    Assim, classes como `dark:bg-zinc-900` funcionam de forma nativa. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-@custom-variant contrast (&:where([data-theme="contrast"], [data-theme="contrast"] *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
    ASSALTAR AS NUVENS — Design System (temas) + acessibilidade (WCAG)
@@ -31,40 +30,31 @@
 	--faint: #64748b; /* rótulos discretos (slate-500) */
 	--line: #0f172a; /* borda forte (1px preto) */
 	--line-soft: #e2e8f0; /* divisória fina (slate-200) */
-	--primary: #bda5e8; /* destaque 1 — lilás/roxo claro */
-	--secondary: #90c6ce; /* destaque 2 — azul claro/ciano */
-	--on-accent: #0f172a; /* texto sobre fundo de destaque */
-	--focus: #bda5e8; /* anel de foco */
+	--primary: #c4a8f0; /* lilás */
+	--secondary: #98c8d8; /* água */
+	--on-accent: #0f0420; /* texto sobre fundo de destaque */
+	--night: #0f0420;
+	--night-panel: #1e1433;
+	--night-border: #5b5470;
+	--lilac-rgb: 196 168 240;
+	--water-rgb: 152 200 216;
+	--night-panel-rgb: 30 20 51;
+	--focus: #c4a8f0; /* anel de foco */
 }
 
 /* Tema escuro — zinc profundo + texto claro, mantém lilás/ciano */
 [data-theme='dark'] {
-	--paper: #09090b; /* zinc-950 */
-	--panel: #18181b; /* zinc-900 */
-	--ink: #f4f4f5; /* zinc-100 */
-	--muted: #d4d4d8; /* zinc-300 */
-	--faint: #a1a1aa; /* zinc-400 */
-	--line: #f4f4f5;
-	--line-soft: #27272a; /* zinc-800 */
-	--primary: #bda5e8;
-	--secondary: #90c6ce;
-	--on-accent: #0f172a;
-	--focus: #bda5e8;
-}
-
-/* Tema de alto contraste — preto/branco + amarelo/verde (WCAG AAA, daltônico-safe) */
-[data-theme='contrast'] {
-	--paper: #000000;
-	--panel: #000000;
-	--ink: #ffffff;
-	--muted: #ffffff;
-	--faint: #ffffff;
-	--line: #eab308; /* amarelo queimado — bordas */
-	--line-soft: #ffffff;
-	--primary: #eab308; /* amarelo queimado — links/destaques */
-	--secondary: #10b981; /* verde esmeralda */
-	--on-accent: #000000;
-	--focus: #eab308;
+	--paper: #0f0420;
+	--panel: #1e1433;
+	--ink: #f4eefD;
+	--muted: #98c8d8;
+	--faint: #98c8d8;
+	--line: #5b5470;
+	--line-soft: #5b5470;
+	--primary: #c4a8f0;
+	--secondary: #98c8d8;
+	--on-accent: #0f0420;
+	--focus: #c4a8f0;
 }
 
 /* ----------------------------------------------------------------------------
@@ -91,6 +81,11 @@
 	--color-secondary: var(--secondary);
 	--color-on-accent: var(--on-accent);
 	--color-focus: var(--focus);
+	--color-night: var(--night);
+	--color-night-panel: var(--night-panel);
+	--color-night-border: var(--night-border);
+	--color-water: var(--secondary);
+	--color-lilac: var(--primary);
 }
 
 /* ----------------------------------------------------------------------------
