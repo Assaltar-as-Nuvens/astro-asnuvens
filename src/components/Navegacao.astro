@@ -26,9 +26,9 @@ const estaAtiva = (href: string) => {
 };
 ---
 
-<nav aria-label="Navegação principal" class="border-t border-line-soft">
+<nav aria-label="Navegação principal" class="flex flex-row items-center">
 	<ul
-		class="mx-auto flex max-w-6xl items-center gap-5 overflow-x-auto whitespace-nowrap px-5 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted sm:gap-7 sm:px-8"
+		class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap font-mono text-[0.7rem] uppercase tracking-[0.14em] text-gray-600 dark:text-water"
 	>
 		{
 			links.map((link) => (
@@ -36,7 +36,7 @@ const estaAtiva = (href: string) => {
 					<a
 						href={link.href}
 						aria-current={estaAtiva(link.href) ? 'page' : undefined}
-						class="inline-block py-1 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper aria-[current=page]:text-primary"
+						class="inline-block py-1 transition-colors duration-200 hover:text-lilac focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilac aria-[current=page]:text-lilac"
 					>
 						<span aria-hidden="true">[ </span>{link.label}<span aria-hidden="true"> ]</span>
 					</a>

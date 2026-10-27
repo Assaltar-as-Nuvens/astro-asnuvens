@@ -1,36 +1,27 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 const links = [
-	{ href: '/sobre', label: 'Sobre' },
-	{ href: '/projetos/jucamp', label: 'Projetos' },
-	{ href: '/dossies', label: 'Dossiês' },
-	{ href: '/#contato', label: 'Contato' },
+	{ href: '/', label: 'Início' },
+	{ href: '/equipe', label: 'Equipe' },
+	{ href: '/projetos', label: 'Projetos' },
+	{ href: '/publicacoes', label: 'Publicações' },
+	{ href: '/apoio', label: 'Apoio' },
 ];
 ---
 
-<header class="site-header">
-	<nav aria-label="Navegação principal">
-		<a class="brand" href="/" aria-label="Assaltar as Nuvens, página inicial">
-			<span class="brand-mark" aria-hidden="true">/\</span>
-			<span>AS NUVENS</span>
+<header class="fixed top-0 z-50 w-full overflow-hidden border-b border-[#5B5470]/30 bg-[#0F0420]/90 backdrop-blur-md">
+	<img src="/opele.png" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-screen" aria-hidden="true" />
+	<nav aria-label="Navegação principal" class="relative z-10 mx-auto flex w-full flex-row items-center justify-between px-6 py-4 font-mono text-xs uppercase tracking-[0.14em] text-[#98C8D8] md:px-12">
+		<a class="flex shrink-0 items-center text-[#F4EEFD] transition-colors duration-200 hover:text-[#C4A8F0]" href="/" aria-label="Assaltar as Nuvens, página inicial">
+			<img src="/logo_cabecalho.png" class="h-10 w-auto object-contain" alt="Assaltar as Nuvens" onerror="this.hidden=true; this.nextElementSibling.hidden=false" />
+			<span hidden class="font-bold tracking-[0.12em]">ASSALTAR AS NUVENS</span>
 		</a>
-		<div class="nav-links">
-			{links.map((link) => <a href={link.href}>[ {link.label} ]</a>)}
+		<div class="flex flex-row items-center gap-6 overflow-x-auto whitespace-nowrap">
+			<div class="flex flex-row items-center gap-6">
+				{links.map((link) => <a class="transition-colors duration-200 hover:text-[#C4A8F0]" href={link.href}><span aria-hidden="true">[ </span>{link.label}<span aria-hidden="true"> ]</span></a>)}
+			</div>
+			<ThemeToggle />
 		</div>
 	</nav>
 </header>
-
-<style>
-	.site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); background: rgba(15, 4, 32, 0.94); backdrop-filter: blur(12px); }
-	nav { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: min(var(--content-width), calc(100% - 3rem)); min-height: 4.5rem; margin: 0 auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; }
-	.brand, .nav-links { display: flex; align-items: center; }
-	.brand { gap: 0.75rem; color: var(--text-heading); font-weight: 700; letter-spacing: 0.12em; }
-	.brand-mark { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid var(--accent-secondary); color: var(--accent-secondary); transition: background 160ms ease, color 160ms ease; }
-	.brand:hover .brand-mark { color: var(--bg-base); background: var(--accent-secondary); }
-	.nav-links { gap: 1.25rem; color: var(--text-body); }
-	.nav-links a { white-space: nowrap; }
-	@media (max-width: 700px) {
-		nav { width: min(var(--content-width), calc(100% - 2rem)); align-items: flex-start; flex-direction: column; gap: 0.75rem; padding: 0.75rem 0; }
-		.nav-links { width: 100%; justify-content: space-between; gap: 0.5rem; overflow-x: auto; }
-		.nav-links a { font-size: 0.68rem; }
-	}
-</style>

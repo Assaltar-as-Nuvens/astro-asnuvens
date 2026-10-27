@@ -17,8 +17,7 @@
 //   <Layout title="..." description="..."> ...conteúdo... </Layout>
 // ============================================================================
 import '../styles/global.css';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import Navegacao from '../components/Navegacao.astro';
+import Header from '../components/Header.astro';
 
 interface Props {
 	title: string;
@@ -31,7 +30,7 @@ const email = 'contato@asnuvens.net.br';
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" class="dark" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,8 +51,9 @@ const email = 'contato@asnuvens.net.br';
 			(function () {
 				try {
 					var tema = localStorage.getItem('asn-theme');
-					if (tema !== 'dark' && tema !== 'contrast') tema = 'light';
+					if (tema !== 'dark' && tema !== 'light') tema = 'dark';
 					document.documentElement.setAttribute('data-theme', tema);
+					document.documentElement.classList.toggle('dark', tema === 'dark');
 				} catch (e) {
 					/* localStorage indisponível: mantém o padrão claro */
 				}
@@ -61,7 +61,7 @@ const email = 'contato@asnuvens.net.br';
 		</script>
 	</head>
 
-	<body class="min-h-screen bg-paper text-ink">
+	<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-night dark:text-water">
 		<!-- Link de salto: aparece apenas quando recebe foco (teclado/leitor de tela) -->
 		<a
 			href="#conteudo"
@@ -70,30 +70,8 @@ const email = 'contato@asnuvens.net.br';
 			Pular para o conteúdo principal
 		</a>
 
-		<header class="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
-			<!-- Barra superior: marca + seletor de tema -->
-			<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-				<a
-					href="/"
-					aria-label="Assaltar as Nuvens — página inicial"
-					class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
-				>
-					<!-- O texto acessível do logotipo vem do aria-label do link acima -->
-					<img src="/logo_cabecalho.png" alt="" class="h-8 w-auto sm:h-10" width="1081" height="287" />
-				</a>
-
-				<div class="flex items-center gap-3">
-					<span class="hidden font-mono text-[0.62rem] uppercase tracking-[0.22em] text-faint md:inline">
-						Laboratório Hacker Independente
-					</span>
-					<ThemeToggle />
-				</div>
-			</div>
-
-			<Navegacao />
-		</header>
-
-		<main id="conteudo">
+		<Header />
+		<main id="conteudo" class="pt-32 md:pt-40">
 			<slot />
 		</main>
 
