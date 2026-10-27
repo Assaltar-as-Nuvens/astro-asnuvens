@@ -24,42 +24,43 @@ const btnContorno =
 	title="Assaltar as Nuvens — Laboratório Hacker Independente"
 	description="Laboratório independente de comunicação e experimentação tecnopolítica. Tecnologia, território, educação popular e justiça ambiental contra o apagamento de dados das periferias."
 >
-	<!-- ============================================================ HERO TIPOGRÁFICO -->
-	<section id="inicio" class="relative overflow-hidden border-b border-line" aria-labelledby="hero-titulo">
-		<!-- Wireframe lilás decorativo (malha leve) — oculto de leitores de tela -->
-		<div class="bg-wireframe pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
+	<!-- ============================================================ HERO NEO-BRUTALISTA -->
+	<section id="inicio" class="hero-fluid relative isolate overflow-hidden border-b border-line bg-paper dark:border-night-border dark:bg-night" aria-labelledby="hero-titulo">
+		<div class="hero-clouds pointer-events-none absolute inset-0" aria-hidden="true">
+			<div class="hero-cloud hero-cloud-one absolute -left-32 top-[-12rem] h-[34rem] w-[34rem] rounded-full opacity-0 dark:opacity-60"></div>
+			<div class="hero-cloud hero-cloud-two absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full opacity-0 dark:opacity-60"></div>
+		</div>
+		<div class="hero-noise pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay dark:opacity-20" aria-hidden="true"></div>
 
-		<div class="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-			<p class="text-center font-mono text-[0.68rem] uppercase tracking-[0.22em] text-faint">Campinas-SP · Brasil · ASN_001</p>
+		<div class="relative z-10 mx-auto flex min-h-[85vh] max-w-5xl flex-col justify-center px-6 py-20 md:py-32">
+			<div class="max-w-3xl space-y-10">
+				<div class="inline-flex items-center gap-3 border border-gray-300 bg-gray-50 px-3 py-1 font-mono text-xs uppercase tracking-widest text-gray-600 dark:border-night-border dark:bg-night-panel dark:text-water">
+					<span class="h-2 w-2 animate-pulse bg-lilac" aria-hidden="true"></span>
+					ASN_001 // CAMPINAS-SP
+				</div>
 
-			<h1 id="hero-titulo" class="mt-8 text-center">
-				<img
-					src="/logo_capa.png"
-					alt=""
-					class="mx-auto h-auto w-full max-w-2xl"
-					width="1414"
-					height="353"
-				/>
-				<!-- Texto acessível do título (a imagem é decorativa) -->
-				<span class="sr-only">Assaltar as Nuvens — Laboratório Hacker Independente</span>
-			</h1>
+				<h1 id="hero-titulo" class="text-5xl font-black uppercase leading-[1.1] tracking-normal text-gray-900 dark:text-ink md:text-7xl lg:text-8xl">
+					<span class="inline-block bg-secondary px-3 py-1 text-on-accent">Tecnologia</span><br />
+					para lutar<br />
+					pelo <span class="inline-block bg-primary px-3 py-1 text-on-accent">futuro.</span>
+				</h1>
 
-			<!-- Pergunta-manifesto: tipografia gigante, centro das atenções -->
-			<p class="mx-auto mt-10 max-w-6xl text-center text-[clamp(2.25rem,7vw,6rem)] font-light uppercase leading-[1.05] tracking-tight text-ink">
-				Quem controla as
-				<mark class="inline-block bg-primary px-2 leading-none text-on-accent">tecnologias</mark>
-				que organizam nossas
-				<mark class="inline-block bg-secondary px-2 leading-none text-on-accent">vidas</mark>?
-			</p>
+				<p class="max-w-2xl text-lg font-medium leading-relaxed text-gray-600 dark:text-water md:text-xl">Abrimos a caixa-preta das redes, dos dados e dos servidores para transformar tecnologia em autonomia territorial. Laboratório tecnopolítico independente.</p>
+
+				<div class="flex flex-wrap gap-6 pt-4 font-mono text-sm font-bold uppercase">
+					<a class="hero-button hero-button-primary inline-flex items-center px-8 py-4" href="#quem-somos">Conheça o laboratório <span class="ml-3" aria-hidden="true">-&gt;</span></a>
+					<a class="hero-button hero-button-secondary inline-flex items-center px-8 py-4" href="/dossies">[ Ler os Dossiês ]</a>
+				</div>
+			</div>
 		</div>
 	</section>
 
 	<!-- ============================================================ QUEM SOMOS -->
-	<section id="quem-somos" class="border-b border-line" aria-labelledby="quem-somos-titulo">
+	<section id="quem-somos" class="border-b border-line bg-paper transition-colors dark:bg-night" aria-labelledby="quem-somos-titulo">
 		<div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-14">
 			<article class="lg:col-span-7">
-				<h2 id="quem-somos-titulo" class="font-mono text-[0.72rem] uppercase tracking-[0.25em] text-faint">Quem somos?</h2>
-				<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+				<h2 id="quem-somos-titulo" class="font-sans text-[0.72rem] font-bold uppercase tracking-[0.25em] text-gray-700 dark:text-water">Quem somos?</h2>
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-gray-700 dark:text-muted sm:text-lg">
 					O Assaltar as Nuvens é um laboratório independente de comunicação e experimentação tecnopolítica que
 					aproxima tecnologia, território, educação popular e justiça ambiental. Investigamos e experimentamos
 					formas de tornar visíveis as infraestruturas digitais que normalmente permanecem escondidas — servidores,
@@ -70,22 +71,22 @@ const btnContorno =
 				</p>
 			</article>
 
-			<aside class="self-start border border-line bg-panel lg:col-span-5" aria-label="Ficha do laboratório">
-				<p class="border-b border-line px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-ink">
+			<aside class="self-start border border-gray-300 bg-gray-50 dark:border-night-border dark:bg-night-panel lg:col-span-5" aria-label="Ficha do laboratório">
+				<p class="border-b border-gray-300 px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-gray-900 dark:border-night-border dark:text-ink">
 					ASN_001 // Ficha Técnica
 				</p>
 				<dl class="px-4 py-1 font-mono text-[0.78rem]">
-					<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
-						<dt class="uppercase text-faint">frente</dt>
-						<dd class="m-0 text-right text-ink">infraestrutura digital</dd>
+					<div class="flex justify-between gap-4 border-b border-gray-200 py-2.5 dark:border-night-border">
+						<dt class="uppercase text-gray-500 dark:text-water">frente</dt>
+						<dd class="m-0 text-right text-gray-900 dark:text-ink">infraestrutura digital</dd>
 					</div>
-					<div class="flex justify-between gap-4 border-b border-line-soft py-2.5">
-						<dt class="uppercase text-faint">método</dt>
-						<dd class="m-0 text-right text-ink">pesquisa + formação + prática</dd>
+					<div class="flex justify-between gap-4 border-b border-gray-200 py-2.5 dark:border-night-border">
+						<dt class="uppercase text-gray-500 dark:text-water">método</dt>
+						<dd class="m-0 text-right text-gray-900 dark:text-ink">pesquisa + formação + prática</dd>
 					</div>
 					<div class="flex justify-between gap-4 py-2.5">
-						<dt class="uppercase text-faint">tese</dt>
-						<dd class="m-0 text-right text-ink">infraestrutura é política</dd>
+						<dt class="uppercase text-gray-500 dark:text-water">tese</dt>
+						<dd class="m-0 text-right text-gray-900 dark:text-ink">infraestrutura é política</dd>
 					</div>
 				</dl>
 			</aside>
@@ -133,10 +134,85 @@ const btnContorno =
 </Layout>
 
 <style>
-	/* Wireframe lilás (malha leve) — SVG inline como background-image, CSS puro.
-	   Uso um SVG data-URI para não depender de nenhum arquivo/asset (GitHub Pages). */
-	.bg-wireframe {
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 0h40v40H0z' fill='none' stroke='%23bda5e8' stroke-width='0.5'/%3E%3Cpath d='M0 20L20 0M0 40L40 0M20 40L40 20' fill='none' stroke='%23bda5e8' stroke-width='0.5'/%3E%3C/svg%3E");
-		background-size: 40px 40px;
+	.hero-fluid {
+		background-color: var(--paper);
+	}
+
+	.dark .hero-fluid {
+		background-image: radial-gradient(circle at 15% 15%, rgb(var(--lilac-rgb) / 0.12), transparent 34%), radial-gradient(circle at 86% 72%, rgb(var(--water-rgb) / 0.14), transparent 32%), radial-gradient(circle at 50% 100%, rgb(var(--night-panel-rgb) / 0.9), transparent 52%);
+	}
+
+	.hero-clouds {
+		mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+	}
+
+	.hero-cloud {
+		filter: blur(72px);
+		will-change: transform;
+	}
+
+	.hero-cloud-one {
+		background: radial-gradient(circle, rgb(var(--lilac-rgb) / 0.34), rgb(var(--lilac-rgb) / 0) 68%);
+		animation: cloud-drift-one 18s ease-in-out infinite alternate;
+	}
+
+	.hero-cloud-two {
+		background: radial-gradient(circle, rgb(var(--water-rgb) / 0.35), rgb(var(--water-rgb) / 0) 68%);
+		animation: cloud-drift-two 22s ease-in-out infinite alternate;
+	}
+
+	.hero-noise {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+	}
+
+	.hero-button {
+		border: 1px solid var(--ink);
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease, border-color 100ms ease;
+	}
+
+	.hero-button-primary {
+		background: var(--primary);
+		color: var(--on-accent);
+		box-shadow: 4px 4px 0 var(--secondary);
+	}
+
+	.hero-button-primary:hover,
+	.hero-button-primary:focus-visible {
+		background: color-mix(in srgb, var(--primary) 84%, var(--ink));
+		transform: translate(2px, 2px);
+		box-shadow: 2px 2px 0 var(--secondary);
+	}
+
+	.hero-button-secondary {
+		border-color: var(--line);
+		background: var(--panel);
+		color: var(--ink);
+		box-shadow: 4px 4px 0 var(--line);
+	}
+
+	.hero-button-secondary:hover,
+	.hero-button-secondary:focus-visible {
+		border-color: var(--primary);
+		transform: translate(2px, 2px);
+		box-shadow: 2px 2px 0 var(--primary);
+	}
+
+	@keyframes cloud-drift-one {
+		0% { transform: translate3d(-4%, -2%, 0) scale(0.94); }
+		100% { transform: translate3d(12%, 9%, 0) scale(1.08); }
+	}
+
+	@keyframes cloud-drift-two {
+		0% { transform: translate3d(5%, 4%, 0) scale(1.05); }
+		100% { transform: translate3d(-10%, -8%, 0) scale(0.92); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-cloud { animation: none; }
 	}
 </style>
