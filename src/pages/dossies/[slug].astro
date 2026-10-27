@@ -2,7 +2,7 @@
 // ============================================================================
 // Página de leitura de um dossiê (rota dinâmica /dossies/[slug]).
 // ----------------------------------------------------------------------------
-// • Usa o Layout do portal → integrado ao ThemeToggle (Light/Dark/Contrast).
+// • Usa o Layout do portal → integrado ao ThemeToggle (Light/Dark).
 // • A prosa do markdown é estilizada com variáveis semânticas (var(--ink), etc.).
 // ============================================================================
 import { getCollection, render } from 'astro:content';
@@ -28,9 +28,9 @@ const data = dossie.data.pubDate.toLocaleDateString('pt-BR', { year: 'numeric', 
 	<div class="border-b border-line">
 		<div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
 			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">{dossie.data.category} // {dossie.data.status}</p>
-			<h1 class="mt-4 text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-5xl">{dossie.data.title}</h1>
-			<p class="mt-6 text-lg leading-relaxed text-muted sm:text-xl">{dossie.data.description}</p>
-			<p class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+			<h1 class="mt-4 text-3xl font-bold uppercase leading-[1.05] tracking-wide text-slate-900 dark:text-[#F4EEFD] sm:text-5xl">{dossie.data.title}</h1>
+			<p class="mt-6 text-lg font-normal leading-relaxed text-slate-600 dark:text-[#98C8D8] sm:text-xl">{dossie.data.description}</p>
+			<p class="mt-6 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.68rem] font-bold uppercase tracking-wider text-[#C4A8F0]">
 				<span>Autor: {dossie.data.author}</span>
 				<span aria-hidden="true">/</span>
 				<time datetime={dossie.data.pubDate.toISOString()}>{data}</time>

@@ -2,7 +2,7 @@
 // ============================================================================
 // Página de listagem dos dossiês — arquivo vivo de pesquisa.
 // ----------------------------------------------------------------------------
-// • Usa o Layout do portal (com ThemeToggle e tema Light/Dark/Contrast).
+// • Usa o Layout do portal com alternância entre os temas Light/Dark.
 // • Lista editorial: cada dossiê vira um CardDossie (separador border-b).
 // ============================================================================
 import { getCollection } from 'astro:content';
@@ -21,12 +21,12 @@ const dossies = (await getCollection('dossies')).sort(
 	<!-- ============================================================ CABEÇALHO DA PÁGINA -->
 	<div class="border-b border-line">
 		<div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-			<p class="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-faint">Assaltar as Nuvens // Dossiês</p>
-			<h1 class="mt-4 text-3xl font-light uppercase leading-[1.05] tracking-wide text-ink sm:text-6xl">
+			<p class="font-mono text-[0.7rem] font-bold uppercase tracking-wider text-slate-600 dark:text-[#98C8D8]">Assaltar as Nuvens // Dossiês</p>
+			<h1 class="mt-4 text-3xl font-black uppercase leading-[1.05] tracking-wide text-slate-900 dark:text-[#F4EEFD] sm:text-6xl">
 				Pesquisa em
 				<span class="block text-primary">circulação</span>
 			</h1>
-			<p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+			<p class="mt-6 max-w-2xl text-base font-normal leading-relaxed text-slate-600 dark:text-[#98C8D8] sm:text-lg">
 				Ensaios, cadernos de campo e protocolos produzidos entre a universidade e os territórios.
 			</p>
 		</div>

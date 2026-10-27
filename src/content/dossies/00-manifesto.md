@@ -9,6 +9,6 @@ A Nuvem não existe: é apenas o computador de outra pessoa — geralmente do ca
 
 O **Assaltar as Nuvens** é um laboratório de experimentação tecnopolítica focado na superação da alienação técnica. Através de metodologias de Geração Cidadã de Dados (GCD) e da construção de infraestruturas locais autônomas (Kits de Soberania), buscamos devolver a tecnologia como ferramenta de emancipação territorial.
 
-### O Método
+## O Método
 
 Ao invés da recusa passiva, propomos o hackeamento. Abrir a caixa-preta das tecnologias proprietárias e traduzir seus protocolos em ações diretas nas periferias, como no mapeamento participativo do racismo ambiental na região do Campo Belo.
