@@ -1,0 +1,22 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: asnuvens-web
+    restart: unless-stopped
+    networks:
+      - shared
+    volumes:
+      - ./site:/srv:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - asnuvens_caddy_data:/data
+      - asnuvens_caddy_config:/config
+
+volumes:
+  asnuvens_caddy_data:
+  asnuvens_caddy_config:
+
+networks:
+  # Mesma rede do Caddy do Sanko, para que ele alcance `asnuvens-web:8080`.
+  shared:
+    external: true
+    name: proxy
