@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assaltar as Nuvens :: Cartografia Climática (Campo Belo)</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-mono antialiased h-screen flex flex-col">
+    <header class="border-b border-zinc-800 p-4 flex justify-between items-center bg-zinc-900/60">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+            <h1 class="font-bold text-sm tracking-widest uppercase">Assaltar as Nuvens // Nodo Campo Belo</h1>
+        </div>
+        <div class="text-xs text-zinc-400 bg-zinc-800 px-3 py-1 rounded">
+            POSTGIS: <span class="text-emerald-400 font-bold">CONECTADO (:5432)</span>
+        </div>
+    </header>
+
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-3">
+        <div id="map" class="md:col-span-2 h-full z-0"></div>
+
+        <div class="bg-zinc-900 border-l border-zinc-800 p-6 overflow-y-auto space-y-6">
+            <div>
+                <h2 class="text-xs text-zinc-500 uppercase tracking-wider mb-2">Monitoramento de Campo</h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-zinc-950 p-4 rounded border border-zinc-800">
+                        <div class="text-2xl font-bold text-emerald-400">14</div>
+                        <div class="text-xs text-zinc-400 mt-1">Pontos Coletados</div>
+                    </div>
+                    <div class="bg-zinc-950 p-4 rounded border border-zinc-800">
+                        <div class="text-2xl font-bold text-yellow-500">3</div>
+                        <div class="text-xs text-zinc-400 mt-1">Ilhas de Calor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xs text-zinc-500 uppercase tracking-wider mb-2">Registros Cidadãos (GCD)</h2>
+                <div class="space-y-3 text-xs" id="lista-pontos"></div>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-4 text-xs text-zinc-500">
+                <p>Banco: <strong>PostGIS 15-3.3 (Docker Local)</strong></p>
+                <p>Armazenamento Soberano: <strong>Bare-Metal SSD</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = L.map('map').setView([-22.965, -47.135], 15);
+        
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{z}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        const pontos = [
+            { lat: -22.962, lng: -47.132, tipo: "Ilha de Calor (Asfalto sem Árvore)", desc: "Pavimentação recente sem cobertura vegetal.", cor: "#ef4444" },
+            { lat: -22.967, lng: -47.138, tipo: "Ponto Crítico de Resíduos", desc: "Descarte irregular de entulho em via pública.", cor: "#eab308" },
+            { lat: -22.964, lng: -47.134, tipo: "Rua de Terra / Poeira", desc: "Trecho sem pavimentação gerando poeira crônica.", cor: "#10b981" }
+        ];
+
+        const listaEl = document.getElementById('lista-pontos');
+
+        pontos.forEach((p) => {
+            L.circleMarker([p.lat, p.lng], {
+                color: p.cor,
+                radius: 8,
+                fillOpacity: 0.8
+            }).addTo(map).bindPopup(`<strong>${p.tipo}</strong><br>${p.desc}`);
+
+            listaEl.innerHTML += `
+                <div class="bg-zinc-950 p-3 rounded border border-zinc-800 space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full" style="background-color: ${p.cor}"></span>
+                        <strong class="text-zinc-200">${p.tipo}</strong>
+                    </div>
+                    <p class="text-zinc-400">${p.desc}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
